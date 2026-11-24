@@ -1,0 +1,13 @@
+[SECCION: NORMATIVA_DE_TESIS_URP]
+- Las tesis sustentadas en la Universidad Ricardo Palma se encuentran resguardadas en la Sala de Tesis y en el Repositorio Institucional URP (acceso abierto o restringido según autorización del autor y normas de propiedad intelectual).
+- Condiciones de consulta:
+  * Las tesis físicas son de consulta estrictamente en sala; no están sujetas a préstamo a domicilio.
+  * El estudiante debe presentar su carné universitario vigente y registrar el código topográfico de la tesis.
+  * Está prohibida la reproducción total de tesis físicas sin autorización expresa; solo se permite la toma de notas y citas académicas respetando derechos de autor.
+
+[SECCION: LIBROS_EXCLUSIVOS_Y_FONDO_EDITORIAL_URP]
+- Se consideran libros exclusivos URP a las ediciones especiales, patrimonio bibliográfico histórico, colecciones reservadas de autores peruanos y publicaciones institucionales del Fondo Editorial de la Universidad Ricardo Palma.
+- Régimen de acceso: Consulta controlada en sala especializada, previa reserva o verificación de disponibilidad en el catálogo interno.
+- Ejemplos de fondos exclusivos y especializados URP:
+  * Colección Institucional Ricardo Palma: Estudios críticos, ediciones conmemorativas de Tradiciones Peruanas y archivo histórico del Instituto Ricardo Palma.
+  * Fondo Editorial URP - Ingeniería e Investigación: Publicaciones técnicas sobre inteligencia artificial, gestión sostenible, urbanismo en Lima y patrimonio cultural peruano.
