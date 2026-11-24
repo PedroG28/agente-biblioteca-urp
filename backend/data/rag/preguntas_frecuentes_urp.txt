@@ -1,0 +1,18 @@
+[SECCION: FAQ_PRESTAMOS]
+- ¿Qué necesito para pedir un libro prestado? Tener matrícula o vínculo vigente con la URP y presentar el carné universitario en el mostrador de préstamo.
+- ¿Cuántos libros puedo llevar a casa? Pregrado: hasta 3 libros por 7 días calendario. Posgrado y docentes: hasta 5 libros por 14 días calendario.
+- ¿Puedo renovar un préstamo? Sí, los estudiantes de pregrado pueden renovar por 7 días adicionales si el libro no tiene una reserva previa de otro usuario. La renovación se solicita antes del vencimiento.
+- ¿Qué pasa si todos los ejemplares están prestados? Puedes reservarlo en el catálogo OPAC o pedir al asistente que envíe un correo de reserva o aviso de disponibilidad.
+- ¿Puedo llevar a casa una tesis o un libro exclusivo URP? No. Las tesis físicas y los libros exclusivos URP son solo de consulta en sala.
+
+[SECCION: FAQ_MULTAS]
+- ¿Cuánto pago si devuelvo tarde un libro? S/ 1.50 por cada día calendario de retraso y por cada libro, además de un día de suspensión del préstamo a domicilio por cada día de retraso.
+- ¿Dónde pago la multa? En Caja de la Universidad; luego se presenta el comprobante en el mostrador de préstamo.
+
+[SECCION: FAQ_HORARIOS_Y_ACCESO]
+- ¿La biblioteca abre los domingos? No. La Biblioteca Central atiende de lunes a viernes de 08:00 a.m. a 09:00 p.m. y los sábados de 08:00 a.m. a 05:00 p.m.
+- ¿Pueden ingresar visitantes externos? Solo para consulta en sala, previa identificación con DNI y autorización del Sistema de Bibliotecas URP; no acceden a préstamo a domicilio.
+- ¿Hay acceso a recursos digitales fuera del campus? Sí, el Contenido Digital y las bases de datos suscritas están disponibles con las credenciales institucionales de la URP.
+
+[SECCION: FAQ_CONTACTO]
+- ¿Cómo contacto a la biblioteca? Por la central telefónica institucional 7080000 o el correo atencion@urp.edu.pe. La sede principal está en Av. Benavides 5440, Santiago de Surco, Lima.

@@ -1,0 +1,17 @@
+# Secretos (las plantillas .env.example sí se suben)
+.env
+.env.*
+!.env.example
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# Node / Next.js
+node_modules/
+.next/
+
+# Datos generados en ejecución
+backend/data/conversaciones.db

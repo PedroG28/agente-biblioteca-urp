@@ -1,0 +1,14 @@
+[SECCION: REPOSITORIO_INSTITUCIONAL_URP]
+- El Repositorio Institucional URP difunde en formato digital las tesis, trabajos de suficiencia profesional y trabajos de investigación sustentados en la Universidad Ricardo Palma.
+- Las versiones digitales con acceso abierto pueden consultarse y descargarse en línea las 24 horas; las de acceso restringido solo muestran los datos bibliográficos y el resumen.
+- El repositorio comparte sus registros con el Repositorio Nacional Digital ALICIA del CONCYTEC y con el Registro Nacional de Trabajos de Investigación (RENATI) de la SUNEDU.
+- La atención presencial del repositorio se brinda en la Sala de Tesis y Repositorio Institucional, de lunes a viernes de 08:30 a.m. a 07:00 p.m.
+
+[SECCION: DEPOSITO_DE_TESIS]
+- Para depositar su tesis, el egresado entrega en la Sala de Tesis: el archivo final en PDF, el formulario de autorización de publicación firmado y la constancia de originalidad (reporte de similitud) emitida por su facultad.
+- En el formulario, el autor elige acceso abierto o acceso restringido (embargo temporal) por motivos de patentes, confidencialidad o publicación futura.
+- Tras la verificación, la Biblioteca emite la constancia de depósito, requisito para continuar el trámite de grado o título.
+
+[SECCION: CITAS_Y_DERECHOS_DE_AUTOR]
+- Toda cita de una tesis URP debe incluir autor, título, año, universidad y enlace del repositorio, según la norma de citación exigida por cada facultad (APA, IEEE o Vancouver).
+- La reproducción total de tesis físicas está prohibida sin autorización expresa del autor; en la versión digital rige la licencia elegida por el autor.

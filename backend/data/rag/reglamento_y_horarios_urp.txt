@@ -1,0 +1,20 @@
+[SECCION: UBICACION_Y_CONTACTO_URP]
+La Biblioteca Central de la Universidad Ricardo Palma (URP) forma parte del Sistema de Bibliotecas URP y depende del Vicerrectorado Académico.
+Sede principal: Av. Benavides 5440, Santiago de Surco, Lima - Perú.
+Central telefónica institucional: 7080000.
+Correo de atención institucional: atencion@urp.edu.pe.
+
+[SECCION: HORARIOS_DE_ATENCION]
+- Biblioteca Central (Sala General y Lectura): Lunes a viernes de 08:00 a.m. a 09:00 p.m.; sábados de 08:00 a.m. a 05:00 p.m.
+- Hemeroteca y Colecciones Especiales / Libros Exclusivos URP: Lunes a viernes de 08:30 a.m. a 06:00 p.m. (atención previa validación de carné universitario o DNI).
+- Sala de Tesis y Repositorio Institucional: Lunes a viernes de 08:30 a.m. a 07:00 p.m.
+- Feriados y periodos vacacionales académicos: sujetos a comunicados oficiales del Sistema de Bibliotecas URP.
+
+[SECCION: REGLAMENTO_DE_PRESTAMO]
+- Usuarios habilitados: Estudiantes de pregrado, posgrado, docentes e investigadores con matrícula o vínculo vigente en la URP.
+- Préstamo a domicilio (Colección General):
+  * Estudiantes de pregrado: hasta 3 libros simultáneos por un plazo de 7 días calendario, renovables por 7 días adicionales si no existe reserva previa.
+  * Estudiantes de posgrado y docentes: hasta 5 libros simultáneos por un plazo de 14 días calendario.
+- Lectura en sala: Disponible para libros de alta demanda, obras de referencia, hemeroteca, tesis físicas y libros exclusivos URP. Estos materiales no salen fuera del recinto de biblioteca.
+- Reservas en línea: Se gestionan mediante el catálogo OPAC (Acceso Identificado) o solicitando confirmación de disponibilidad cuando todos los ejemplares están prestados.
+- Sanciones por retraso: El incumplimiento en la fecha de devolución genera suspensión temporal del servicio de préstamo a domicilio proporcional a los días de atraso.

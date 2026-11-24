@@ -1,0 +1,17 @@
+[SECCION: SERVICIOS_DEL_CATALOGO_OPAC_URP]
+El Sistema de Bibliotecas de la Universidad Ricardo Palma ofrece acceso en línea a través de su catálogo OPAC (AbsysNET) con las siguientes modalidades de consulta:
+1. Búsqueda General: Localización rápida por título, autor, materia o palabra clave.
+2. Búsqueda Avanzada: Filtrado combinado por tipo de material, idioma, año de publicación, biblioteca o colección.
+3. Novedades: Listado de adquisiciones bibliográficas recientes incorporadas al fondo documental.
+4. Hemeroteca: Consulta de publicaciones periódicas, revistas académicas y boletines especializados.
+5. Contenido Digital: Acceso a recursos electrónicos, libros digitales y bases de datos suscritas.
+6. Recomendaciones Bibliográficas y Tendencias: Guías temáticas sugeridas por facultad y temas más consultados por la comunidad universitaria.
+
+[SECCION: AREAS_TEMATICAS_DESTACADAS_URP]
+Entre las colecciones y líneas temáticas con mayor demanda en el catálogo URP se encuentran:
+- Facultad de Ingeniería: Ingeniería Informática, Ingeniería Industrial, Ingeniería Civil, Ingeniería Electrónica, Ingeniería Mecatrónica, telecomunicaciones, física y química.
+- Facultad de Arquitectura y Urbanismo: Arquitectura, proyecto arquitectónico, urbanismo y construcción.
+- Facultad de Ciencias Económicas y Empresariales: Administración, administración de proyectos, contabilidad, economía, marketing y turismo.
+- Facultad de Derecho y Ciencia Política: Derecho constitucional, civil, penal y gestión pública.
+- Facultad de Psicología y Ciencias Biológicas: Psicología clínica/educativa, biología y medicina veterinaria.
+- Facultad de Humanidades y Lenguas Modernas: Traducción e interpretación, inglés, lengua francesa, filosofía y literatura (cuentos, novelas, poesías y teatro peruano).
