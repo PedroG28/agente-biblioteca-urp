@@ -16,16 +16,27 @@ const TELAS = ["#5b2a2a", "#2f3d5c", "#4a3b22", "#2d4a3e", "#55334f", "#3b4a2a"]
 const tela = (texto: string) => TELAS[[...texto].reduce((a, c) => a + c.charCodeAt(0), 0) % TELAS.length];
 // ISBN de los registros originales que en Open Library corresponden a otro libro (portada equivocada).
 const ISBN_SIN_PORTADA = new Set(["9788425228667"]);
+const POR_TANDA = 20; // la estantería muestra de 20 en 20 (hay cientos de materiales)
 const normalizar = (t: string) => t.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
 
+// Sello de la portada de un exclusivo: la colección especial donde está (los del notebook son del Fondo Editorial).
+const coleccion = (l: Libro) => {
+  const sala = l.ubicacion.toUpperCase();
+  if (sala.includes("RADA")) return "Colección Rada Jordán";
+  if (sala.includes("QUESADA")) return "Colección Miró Quesada";
+  if (sala.includes("UGARTE")) return "Colección Ugarte Chamorro";
+  return "Fondo Editorial URP";
+};
+
 /** Portada real (Open Library) o, si no existe, una portada diseñada según el tipo de material. */
-function Portada({ libro: l }: { libro: Libro }) {
+export function Portada({ libro: l }: { libro: Libro }) {
   const [sinPortada, setSinPortada] = useState(!l.isbn || ISBN_SIN_PORTADA.has(l.isbn));
 
   if (!sinPortada)
     return (
       <Image src={`https://covers.openlibrary.org/b/isbn/${l.isbn}-M.jpg?default=false`} alt={`Portada de ${l.titulo}`}
-        fill unoptimized sizes="180px" className="object-cover" onError={() => setSinPortada(true)} />
+        fill unoptimized sizes="180px" className="object-cover" onError={() => setSinPortada(true)}
+        onLoad={(e) => e.currentTarget.naturalWidth < 10 && setSinPortada(true)} />
     );
 
   if (l.categoria === "tesis")
@@ -46,7 +57,7 @@ function Portada({ libro: l }: { libro: Libro }) {
         <div className="absolute inset-1.5 rounded-[2px] border border-[#e2c98f]/50" aria-hidden="true" />
         <Image src="/urp-sello-blanco.png" alt="" width={150} height={148} className="mt-1 size-9 opacity-80" />
         <p className="font-display text-[15px] leading-tight">{l.titulo}</p>
-        <p className="text-[8px] uppercase tracking-[0.16em]">Fondo Editorial URP</p>
+        <p className="text-[8px] uppercase tracking-[0.16em]">{coleccion(l)}</p>
       </div>
     );
 
@@ -70,6 +81,7 @@ export default function Estanteria({ libros, error, encontrados, onPreguntar, oc
   const [categoria, setCategoria] = useState("todos");
   const [busqueda, setBusqueda] = useState("");
   const [soloPalma, setSoloPalma] = useState(true);
+  const [cuantos, setCuantos] = useState(POR_TANDA);
   const filtrarPalma = soloPalma && encontrados.size > 0;
 
   const visibles = useMemo(() => {
@@ -96,16 +108,17 @@ export default function Estanteria({ libros, error, encontrados, onPreguntar, oc
           </div>
           <label className="flex items-center gap-2 border-b border-[#efe6d2]/30 pb-2 focus-within:border-laton">
             <span className="sr-only">Buscar en la estantería</span>
-            <input value={busqueda} onChange={(e) => setBusqueda(e.target.value)} placeholder="Buscar título o autor…"
+            <input value={busqueda} onChange={(e) => { setBusqueda(e.target.value); setCuantos(POR_TANDA); }} placeholder="Buscar título o autor…"
               className="w-60 bg-transparent font-display text-xl text-[#efe6d2] outline-none placeholder:text-[#efe6d2]/40" />
           </label>
         </div>
 
         <div className="mt-10 flex gap-x-6 overflow-x-auto whitespace-nowrap border-b border-[#efe6d2]/15" role="group" aria-label="Filtrar por tipo de material">
           {CATEGORIAS.map((c) => (
-            <button key={c.id} onClick={() => setCategoria(c.id)} aria-pressed={categoria === c.id}
+            <button key={c.id} onClick={() => { setCategoria(c.id); setCuantos(POR_TANDA); }} aria-pressed={categoria === c.id}
               className={`-mb-px border-b-2 pb-3 text-sm transition ${categoria === c.id ? "border-laton text-[#efe6d2]" : "border-transparent text-[#efe6d2]/55 hover:text-[#efe6d2]"}`}>
               {c.nombre}
+              {libros && <span className="ml-1.5 font-mono text-[11px] opacity-60">{c.id === "todos" ? libros.length : libros.filter((l) => l.categoria === c.id).length}</span>}
             </button>
           ))}
         </div>
@@ -125,7 +138,7 @@ export default function Estanteria({ libros, error, encontrados, onPreguntar, oc
         )}
 
         <ul className="mt-10 grid grid-cols-2 gap-y-14 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-5">
-          {visibles.map((l) => {
+          {visibles.slice(0, cuantos).map((l) => {
             const destacado = encontrados.has(l.codigo_urp);
             return (
               <li key={l.codigo_urp} className="repisa group relative px-3 sm:px-4">
@@ -155,6 +168,14 @@ export default function Estanteria({ libros, error, encontrados, onPreguntar, oc
             );
           })}
         </ul>
+        {visibles.length > cuantos && (
+          <div className="mt-14 text-center">
+            <button onClick={() => setCuantos((n) => n + POR_TANDA)}
+              className="rounded-full border border-laton/60 px-6 py-2.5 text-sm text-laton transition hover:bg-laton/10">
+              Mostrar más · quedan {visibles.length - cuantos}
+            </button>
+          </div>
+        )}
         {libros && visibles.length === 0 && <p className="mt-10 text-[#efe6d2]/60">No hay materiales con ese filtro.</p>}
       </div>
     </section>

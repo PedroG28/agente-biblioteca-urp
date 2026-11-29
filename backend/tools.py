@@ -7,16 +7,18 @@ import re
 import smtplib
 import sqlite3
 import unicodedata
+from datetime import date
 from email.message import EmailMessage
 
 import requests
 
 import rag
+import reservas
 from config import DB_PATH, SMTP_EMAIL, SMTP_PASSWORD, SMTP_PORT, SMTP_SERVER
 
+# Página oficial de la Biblioteca Central: "3 días de suspensión por cada día de retraso", sin multa en dinero.
 # Debe coincidir con data/rag/multas_y_sanciones_urp.txt (casos_prueba.py --offline lo verifica).
-TARIFA_MULTA_DIARIA = 1.50
-DIAS_SUSPENSION_POR_DIA = 1
+DIAS_SUSPENSION_POR_DIA = 3
 
 _STOPWORDS = {"de", "del", "la", "las", "el", "los", "y", "e", "en", "a", "con", "para", "por",
               "un", "una", "sobre", "libro", "libros", "the", "of", "and"}
@@ -64,7 +66,7 @@ def _palabras(fila: dict, *campos: str) -> set[str]:
 # ---------------------------------------------------------------- tools
 def buscar_contexto_urp(consulta: str, k: int = 4) -> dict:
     """Busca en los documentos oficiales de la Biblioteca URP (RAG): reglamento de préstamo,
-    horarios, multas y sanciones, tesis y repositorio, libros exclusivos, servicios y preguntas
+    horarios, sanciones, tesis y repositorio, libros exclusivos, servicios y preguntas
     frecuentes. Úsala para cualquier pregunta sobre normas, plazos, horarios o procedimientos.
 
     Args:
@@ -197,11 +199,15 @@ def enviar_correo_biblioteca(
                 "mensaje": "Vista previa lista. Pide al usuario que confirme los datos antes de enviar.",
                 "borrador": correo}
 
+    return enviar_correo(destinatario, asunto, cuerpo)
+
+
+def enviar_correo(destinatario: str, asunto: str, cuerpo: str) -> dict:
+    """Envía un correo por SMTP; sin SMTP_EMAIL/SMTP_PASSWORD en .env lo simula (no lo usa el agente directamente)."""
     if not SMTP_EMAIL or not SMTP_PASSWORD:
         return {"estado": "simulado_sin_smtp",
                 "mensaje": "Correo simulado correctamente (no se configuraron SMTP_EMAIL y SMTP_PASSWORD).",
-                "enviado": correo}
-
+                "enviado": {"para": destinatario, "asunto": asunto, "cuerpo": cuerpo}}
     try:
         msg = EmailMessage()
         msg["Subject"], msg["From"], msg["To"] = asunto, SMTP_EMAIL, destinatario
@@ -212,29 +218,27 @@ def enviar_correo_biblioteca(
             server.send_message(msg)
         return {"estado": "enviado", "para": destinatario, "asunto": asunto}
     except Exception as e:
-        return {"estado": "error_envio", "detalle": str(e)}
+        return {"estado": "error_envio", "para": destinatario, "detalle": str(e)}
 
 
-def calcular_multa(dias_retraso: int, cantidad_libros: int = 1) -> dict:
-    """Calcula la multa por devolución tardía según el reglamento de la Biblioteca URP:
-    días de retraso × tarifa diaria × cantidad de libros, más los días de suspensión del
-    préstamo a domicilio.
+def calcular_sancion(dias_retraso: int) -> dict:
+    """Calcula la sanción por devolver tarde un libro prestado a domicilio en la Biblioteca URP:
+    3 días de suspensión del préstamo a domicilio por cada día de retraso. La URP no cobra multa
+    en dinero; además, quien no devuelve el libro a tiempo no puede matricularse el semestre siguiente.
 
     Args:
-        dias_retraso: Días calendario de retraso en la devolución (entero >= 0).
-        cantidad_libros: Número de libros devueltos con ese retraso (por defecto 1).
+        dias_retraso: Días de retraso en la devolución (entero >= 0).
     """
-    dias, libros = int(dias_retraso), int(cantidad_libros)
-    if dias < 0 or libros < 1:
-        return {"error": "dias_retraso debe ser >= 0 y cantidad_libros >= 1."}
+    dias = int(dias_retraso)
+    if dias < 0:
+        return {"error": "dias_retraso debe ser >= 0."}
     return {
         "dias_retraso": dias,
-        "cantidad_libros": libros,
-        "tarifa_diaria_por_libro": TARIFA_MULTA_DIARIA,
-        "moneda": "PEN (soles)",
-        "monto_total": round(dias * TARIFA_MULTA_DIARIA * libros, 2),
         "dias_suspension_prestamo": dias * DIAS_SUSPENSION_POR_DIA,
-        "base_normativa": "multas_y_sanciones_urp.txt (MULTAS_POR_DEVOLUCION_TARDIA)",
+        "regla": f"{DIAS_SUSPENSION_POR_DIA} días de suspensión por cada día de retraso",
+        "multa_en_dinero": "No aplica: la Biblioteca Central sanciona con suspensión, no con multas económicas.",
+        "consecuencia_adicional": "Si no devuelve el libro a tiempo, no podrá matricularse en el siguiente semestre.",
+        "base_normativa": "multas_y_sanciones_urp.txt (SUSPENSION_POR_DEVOLUCION_TARDIA)",
     }
 
 
@@ -273,12 +277,119 @@ def recomendar_libros(tema: str = "", autor: str = "", facultad: str = "", limit
             "total": len(items), "recomendaciones": items}
 
 
+def _resolver_recurso(tipo: str, recurso: str) -> dict:
+    """Identifica el libro o espacio que pide el usuario: {'recurso','nombre','stock'} o {'error'/'opciones'}."""
+    texto = (recurso or "").strip()
+    if tipo == "espacio":
+        if texto in reservas.ESPACIOS:
+            return {"recurso": texto, "nombre": reservas.ESPACIOS[texto]["nombre"], "stock": 0}
+        pedidas = set(_tokens(texto))
+        candidatos = [(len(pedidas & set(_tokens(e["nombre"] + " " + id_))), id_) for id_, e in reservas.ESPACIOS.items()]
+        mejor = max((p for p, _ in candidatos), default=0)
+        ids = [id_ for p, id_ in candidatos if p == mejor and p > 0]
+        if len(ids) == 1:
+            return {"recurso": ids[0], "nombre": reservas.ESPACIOS[ids[0]]["nombre"], "stock": 0}
+        return {"opciones": [{"id": i, "nombre": e["nombre"], "cupos_por_hora": e["cupos"],
+                              "turno": "solo mañana (8:00-14:00)" if e["solo_manana"] else "todo el horario"}
+                             for i, e in reservas.ESPACIOS.items()]}
+    if tipo != "libro":
+        return {"error": "tipo debe ser 'libro' o 'espacio'."}
+    catalogo = leer_catalogo()
+    exacto = [f for f in catalogo if f["codigo_urp"].lower() == texto.lower()]
+    items = exacto or consultar_disponibilidad_local(texto)["items"] if texto else []
+    if len(items) != 1:
+        return {"opciones": [{"codigo_urp": f["codigo_urp"], "titulo": f["titulo"]} for f in items[:8]],
+                "error": "No encontré ese libro en el catálogo." if not items else "Hay varios libros; pide al usuario que elija uno."}
+    libro = next(f for f in catalogo if f["codigo_urp"] == items[0]["codigo_urp"])
+    if libro["stock_disponible"] <= 0:
+        return {"error": f"'{libro['titulo']}' no tiene ejemplares disponibles para apartar. Ofrece avisar por correo cuando haya."}
+    return {"recurso": libro["codigo_urp"], "nombre": libro["titulo"], "stock": libro["stock_disponible"],
+            "solo_consulta_sala": bool(libro["solo_consulta_sala"])}
+
+
+def ver_horarios_reserva(tipo: str, recurso: str = "", fecha: str = "") -> dict:
+    """Muestra los horarios libres para reservar en la Biblioteca Central URP un libro (para recogerlo)
+    o un espacio (módulo de lectura, computadora o puesto en la Sala de Tesis). Los bloques son de
+    1 hora dentro del horario oficial (L-V 8:00-22:00, sábados 8:00-17:00, domingos cerrado).
+    Úsala después de pedir al usuario su correo @urp.edu.pe y su código de alumno.
+    Si el espacio no es claro, llámala con recurso vacío para listar los espacios reservables.
+
+    Args:
+        tipo: 'libro' o 'espacio'.
+        recurso: Código URP o título del libro, o el nombre/id del espacio.
+        fecha: Día en formato AAAA-MM-DD; vacío = los próximos días.
+    """
+    r = _resolver_recurso(tipo, recurso)
+    if "recurso" not in r:
+        return {"hoy": reservas.ahora_lima().date().isoformat(), **r}
+    ahora = reservas.ahora_lima()
+    try:
+        desde, dias = (date.fromisoformat(fecha), 1) if fecha else (ahora.date(), 4)
+    except ValueError:
+        return {"error": "fecha debe tener el formato AAAA-MM-DD."}
+    libres = reservas.horarios_libres(tipo, r["recurso"], desde, dias, r["stock"], ahora)
+    return {
+        "hoy": f"{ahora.date().isoformat()} ({reservas.DIAS[ahora.weekday()]}), hora actual {ahora:%H:%M}",
+        "tipo": tipo, "recurso": r["recurso"], "nombre": r["nombre"],
+        "nota": ("El ejemplar se aparta para recogerlo en la hora elegida; los libros solo de sala se leen en sala."
+                 if tipo == "libro" else "Cada bloque dura 1 hora."),
+        "como_leer": ("'libre' trae los rangos con cupo (ej. 'de 08:00 a 22:00' = se puede empezar a cualquier hora "
+                      "desde las 08:00 hasta las 21:00). Al usuario dile los rangos; para reservar usa una de 'horas_de_inicio'."),
+        "horarios_libres": libres or "No hay horarios libres en esas fechas.",
+    }
+
+
+def reservar(tipo: str, recurso: str, fecha: str, hora: str, correo_urp: str, codigo_alumno: str,
+             nombre: str = "", confirmado_por_usuario: bool = False) -> dict:
+    """Reserva un libro (para recogerlo) o un espacio de la Biblioteca Central URP en un bloque de 1 hora.
+    Si confirmado_por_usuario es False solo valida y devuelve un resumen para que el usuario lo confirme;
+    llámala con True únicamente después de que el usuario confirme explícitamente. La reserva queda
+    'pendiente' hasta que el personal de la biblioteca la confirme.
+
+    Args:
+        tipo: 'libro' o 'espacio'.
+        recurso: Código URP o título del libro, o el id/nombre del espacio (de ver_horarios_reserva).
+        fecha: Día en formato AAAA-MM-DD.
+        hora: Hora de inicio del bloque, ej. '10:00'.
+        correo_urp: Correo institucional del usuario (debe terminar en @urp.edu.pe).
+        codigo_alumno: Código de alumno URP (solo números).
+        nombre: Nombre del usuario (opcional).
+        confirmado_por_usuario: True solo si el usuario ya confirmó explícitamente la reserva.
+    """
+    r = _resolver_recurso(tipo, recurso)
+    if "recurso" not in r:
+        return {"estado": "error_validacion", **r}
+    m = re.fullmatch(r"\s*(\d{1,2})(?::00)?\s*(h|hrs?)?\s*", hora or "")
+    if not m:
+        return {"estado": "error_validacion", "mensaje": "hora debe ser el inicio de un bloque, ej. '10:00'."}
+    datos = dict(tipo=tipo, recurso=r["recurso"], recurso_nombre=r["nombre"], fecha=fecha.strip(), hora=int(m.group(1)),
+                 correo=correo_urp or "", codigo_alumno=codigo_alumno or "", nombre=nombre or "", stock_disponible=r["stock"])
+    if not confirmado_por_usuario:
+        error = reservas.validar(**datos)  # mismas reglas que al guardar, sin guardar nada
+        if error:
+            return {"estado": "error_validacion", "mensaje": error}
+        return {"estado": "pendiente_confirmacion",
+                "mensaje": "Muestra este resumen y pide al usuario que confirme (sí/no) antes de reservar.",
+                "resumen": {"que": r["nombre"], "tipo": tipo, "fecha": datos["fecha"],
+                            "dia": reservas.DIAS[date.fromisoformat(datos["fecha"]).weekday()],
+                            "bloque": f"{datos['hora']:02d}:00 - {datos['hora'] + 1:02d}:00",
+                            "correo": datos["correo"].strip().lower(), "codigo_alumno": datos["codigo_alumno"].strip()}}
+    hecha = reservas.crear(**datos)
+    if "error" in hecha:
+        return {"estado": "error_validacion", "mensaje": hecha["error"]}
+    return {"estado": "reservada_pendiente",
+            "mensaje": "Reserva registrada. Queda pendiente de confirmación por el personal de la biblioteca.",
+            "reserva": {k: hecha[k] for k in ("codigo", "recurso_nombre", "fecha", "hora", "correo", "estado")}}
+
+
 HERRAMIENTAS = [
     buscar_contexto_urp,
     consultar_disponibilidad_local,
     consultar_open_library,
     enviar_correo_biblioteca,
-    calcular_multa,
+    calcular_sancion,
     recomendar_libros,
+    ver_horarios_reserva,
+    reservar,
 ]
 MAPA_HERRAMIENTAS = {f.__name__: f for f in HERRAMIENTAS}

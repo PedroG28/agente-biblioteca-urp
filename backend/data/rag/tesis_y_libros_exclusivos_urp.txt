@@ -1,13 +1,11 @@
 [SECCION: NORMATIVA_DE_TESIS_URP]
-- Las tesis sustentadas en la Universidad Ricardo Palma se encuentran resguardadas en la Sala de Tesis y en el Repositorio Institucional URP (acceso abierto o restringido según autorización del autor y normas de propiedad intelectual).
-- Condiciones de consulta:
-  * Las tesis físicas son de consulta estrictamente en sala; no están sujetas a préstamo a domicilio.
-  * El estudiante debe presentar su carné universitario vigente y registrar el código topográfico de la tesis.
-  * Está prohibida la reproducción total de tesis físicas sin autorización expresa; solo se permite la toma de notas y citas académicas respetando derechos de autor.
+- Las tesis de pregrado y posgrado y los trabajos de grado en forma física están en la Sala de Tesis (2do piso de la Biblioteca Central, anexo 4236).
+- Las tesis se consultan solo en sala; no se prestan a domicilio.
+- No está permitido fotocopiar ninguna tesis.
+- Para consultarlas se requiere carné de la URP, carné universitario o DNI.
 
-[SECCION: LIBROS_EXCLUSIVOS_Y_FONDO_EDITORIAL_URP]
-- Se consideran libros exclusivos URP a las ediciones especiales, patrimonio bibliográfico histórico, colecciones reservadas de autores peruanos y publicaciones institucionales del Fondo Editorial de la Universidad Ricardo Palma.
-- Régimen de acceso: Consulta controlada en sala especializada, previa reserva o verificación de disponibilidad en el catálogo interno.
-- Ejemplos de fondos exclusivos y especializados URP:
-  * Colección Institucional Ricardo Palma: Estudios críticos, ediciones conmemorativas de Tradiciones Peruanas y archivo histórico del Instituto Ricardo Palma.
-  * Fondo Editorial URP - Ingeniería e Investigación: Publicaciones técnicas sobre inteligencia artificial, gestión sostenible, urbanismo en Lima y patrimonio cultural peruano.
+[SECCION: COLECCIONES_ESPECIALES_Y_LIBROS_EXCLUSIVOS]
+- Colección Rada Jordán y Miró Quesada: 1er piso de la Biblioteca Central. Donada por el Dr. Francisco Miró Quesada Cantuarias y el Dr. Eduardo Rada Jordán; libros de derecho, literatura, filosofía, física, arte e historia. Es de lectura interna (solo en sala).
+- Colección Ugarte Chamorro e Instituto Lingüístico de Verano (anexo 4249).
+- Las revistas, obras de referencia, videos y tesis también son solo de consulta en sala.
+- Los libros de estas colecciones especiales son los "libros exclusivos" de la URP: aparecen en el catálogo con su sala (Rada Jordán, Miró Quesada o Ugarte Chamorro, 1er piso) y se leen solo en sala, no se prestan a domicilio.
