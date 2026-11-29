@@ -1,20 +1,13 @@
-[SECCION: MULTAS_POR_DEVOLUCION_TARDIA]
-- La devolución fuera de plazo de material prestado a domicilio genera dos consecuencias acumulables: una multa económica y la suspensión temporal del servicio de préstamo a domicilio.
-- Tarifa de multa vigente: S/ 1.50 (un sol con cincuenta céntimos) por cada día calendario de retraso y por cada libro devuelto fuera de plazo.
-- Fórmula de cálculo: multa = días de retraso × S/ 1.50 × número de libros con retraso. Ejemplo: 5 días de retraso con 1 libro = S/ 7.50.
-- Los días se cuentan de forma calendario, incluyendo sábados, domingos y feriados.
-- La multa se paga en Caja de la Universidad Ricardo Palma; luego el usuario presenta el comprobante en el mostrador de préstamo para regularizar su cuenta.
+[SECCION: SUSPENSION_POR_DEVOLUCION_TARDIA]
+- La sanción por devolver tarde un libro prestado a domicilio es la suspensión del servicio: 3 días de suspensión por cada día de retraso.
+- Ejemplo: 4 días de retraso = 12 días de suspensión del préstamo a domicilio.
+- La información oficial de la Biblioteca Central no establece multas en dinero: la sanción es de días de suspensión. Para cualquier caso particular, consultar en la Dirección de la Biblioteca (708-0000, anexo 4226) o en biblioteca@urp.edu.pe.
 
-[SECCION: SUSPENSION_DEL_SERVICIO]
-- Además de la multa, se suspende el préstamo a domicilio 1 día por cada día de retraso (suspensión proporcional a los días de atraso, según el Reglamento de Préstamo).
-- Durante la suspensión el usuario puede seguir usando la lectura en sala, la Sala de Tesis y los recursos digitales.
-- La reincidencia (tres o más devoluciones tardías en un mismo semestre académico) duplica los días de suspensión.
+[SECCION: MATRICULA_Y_DEUDAS_PENDIENTES]
+- Si el usuario no devuelve el libro a tiempo, no podrá matricularse en el siguiente semestre.
+- Los préstamos son personales e intransferibles: el titular del carné o DNI con que se retiró el libro es responsable de devolverlo.
 
-[SECCION: PERDIDA_O_DANO_DEL_MATERIAL]
-- En caso de pérdida o daño, el usuario debe reponer un ejemplar de la misma edición o una edición más reciente en un plazo máximo de 15 días calendario.
-- Si el material no puede reponerse, se cobra su valor comercial actualizado más S/ 20.00 por gastos de procesamiento técnico.
-- La multa por retraso acumulada hasta la fecha de reporte de la pérdida también debe pagarse.
-
-[SECCION: DEUDAS_PENDIENTES]
-- Los usuarios con multas o materiales pendientes de devolución no pueden obtener la constancia de no adeudo de biblioteca, necesaria para trámites de grado, título, egreso o retiro.
-- Las deudas pendientes también bloquean nuevas reservas en línea en el catálogo OPAC hasta su regularización.
+[SECCION: RESPONSABILIDAD_Y_PERDIDA_DEL_MATERIAL]
+- Los usuarios internos y externos son responsables de los recursos de información en uso y bajo su tenencia, en las diversas modalidades del servicio.
+- Al recibir el material, el usuario debe verificar en qué estado se encuentra; si está deteriorado, debe informarlo a la persona que lo atiende.
+- La información oficial no detalla montos ni procedimientos por pérdida o daño; se deben consultar con la Dirección de la Biblioteca Central.

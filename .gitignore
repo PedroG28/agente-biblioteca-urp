@@ -15,3 +15,4 @@ node_modules/
 
 # Datos generados en ejecución
 backend/data/conversaciones.db
+backend/data/reservas.db

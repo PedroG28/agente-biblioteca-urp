@@ -1,20 +1,35 @@
 [SECCION: UBICACION_Y_CONTACTO_URP]
-La Biblioteca Central de la Universidad Ricardo Palma (URP) forma parte del Sistema de Bibliotecas URP y depende del Vicerrectorado Académico.
-Sede principal: Av. Benavides 5440, Santiago de Surco, Lima - Perú.
-Central telefónica institucional: 7080000.
-Correo de atención institucional: atencion@urp.edu.pe.
+La Biblioteca Central de la Universidad Ricardo Palma (URP) está localizada en el primer pabellón "A" de la Universidad y comprende los tres primeros pisos. Depende del Vicerrectorado Académico.
+Dirección: Av. Benavides 5440, Urb. Las Gardenias, Santiago de Surco, Lima - Perú.
+Central telefónica: (01) 708-0000. Anexos: Dirección y Asistente 4226; Secretaría 4177; Humanidades, Hemeroteca y Referencia 4167; Tecnología y Tesis 4236; Ciencias 4294; Procesos Técnicos 4249.
+Correo de la biblioteca: biblioteca@urp.edu.pe. Biblioteca de Medicina: biblioteca.famurp@urp.edu.pe.
+Fuente: página oficial de la Biblioteca Central, https://www.urp.edu.pe/oficinas/biblioteca-central/
 
 [SECCION: HORARIOS_DE_ATENCION]
-- Biblioteca Central (Sala General y Lectura): Lunes a viernes de 08:00 a.m. a 09:00 p.m.; sábados de 08:00 a.m. a 05:00 p.m.
-- Hemeroteca y Colecciones Especiales / Libros Exclusivos URP: Lunes a viernes de 08:30 a.m. a 06:00 p.m. (atención previa validación de carné universitario o DNI).
-- Sala de Tesis y Repositorio Institucional: Lunes a viernes de 08:30 a.m. a 07:00 p.m.
-- Feriados y periodos vacacionales académicos: sujetos a comunicados oficiales del Sistema de Bibliotecas URP.
+- Horario de atención a usuarios internos: lunes a viernes de 08:00 a.m. a 10:00 p.m.
+- Sábados de 08:00 a.m. a 5:00 p.m. en la Biblioteca Central (Área de Humanidades, Tecnología y Ciencias) y en las bibliotecas de Arquitectura, Ciencias Biológicas, Derecho y Humanidades y Lenguas Modernas.
+- Horario de atención a usuarios externos y egresados URP: miércoles de 09:00 a.m. a 08:00 p.m.
+- Sala de Ciencias: el turno tarde está cerrado por falta de personal; solo atiende en el turno mañana.
+- Biblioteca de Medicina: abierta de 8:00 a.m. a 9:00 p.m.
+- Los domingos no hay atención.
+
+[SECCION: SALAS_Y_DISTRIBUCION_POR_PISO]
+- 1er piso: Sala de Humanidades (Derecho y Ciencia Política, Psicología, Traducción e Interpretación, Educación, Turismo; libros de lingüística, lengua y literatura, lógica, sociología, didáctica, psicología, historia, educación, derecho y filosofía). Sala de Hemeroteca (revistas nacionales y extranjeras de todas las áreas, periódicos nacionales actuales, módulos individuales de lectura). Sala de Referencia (diccionarios, enciclopedias, tablas, índices, bibliografías especializadas, anuarios, mapas, atlas, CDs, censos y estadísticas; lectura interna). Colección especial Rada Jordán y Miró Quesada. Anexo 4167.
+- 2do piso: Dirección de la Biblioteca Central. Sala de Tecnología (estantería abierta; libros de ingeniería informática, mecatrónica, electrónica, industrial, civil, computación y diseño de sistemas). Sala de Tesis (tesis de pregrado y posgrado y trabajos de grado en forma física). Área de Capacitaciones. Área de Procesos Técnicos (no es de atención al público). Anexo 4236.
+- 3er piso: Sala de Ciencias (estantería cerrada con sala de lectura y módulos de lectura individualizada; Matemática, Física, Química, Biología y otros; módulos de búsqueda de información con nuevos equipos de cómputo). Anexo 4294.
+- No hay cubículos para grupos de estudio; hay un espacio de estudio general.
+
+[SECCION: USUARIOS_Y_REQUISITOS]
+- Usuarios internos: alumnos matriculados de la URP; personal docente y administrativo; egresados y tesistas; investigadores de la URP.
+- Usuarios externos: personas sin vínculo con la Universidad; miembros del Consorcio ALTAMIRA; alumnos de otras universidades debidamente acreditados, con carta de presentación de su universidad de origen indicando el motivo (original y copia).
+- Para consultar los recursos de información se requiere carné de la URP, o en su defecto carné universitario o DNI. El documento es personal: no se puede pedir un préstamo con el carné o DNI de otra persona.
+- La Dirección de la Biblioteca Central es la única instancia facultada para autorizar el registro de usuarios, en coordinación con la Oficina de Admisión, la Oficina de Registros y Matrícula (OCRM) y la Oficina de Informática y Cómputo (OFICIC).
 
 [SECCION: REGLAMENTO_DE_PRESTAMO]
-- Usuarios habilitados: Estudiantes de pregrado, posgrado, docentes e investigadores con matrícula o vínculo vigente en la URP.
-- Préstamo a domicilio (Colección General):
-  * Estudiantes de pregrado: hasta 3 libros simultáneos por un plazo de 7 días calendario, renovables por 7 días adicionales si no existe reserva previa.
-  * Estudiantes de posgrado y docentes: hasta 5 libros simultáneos por un plazo de 14 días calendario.
-- Lectura en sala: Disponible para libros de alta demanda, obras de referencia, hemeroteca, tesis físicas y libros exclusivos URP. Estos materiales no salen fuera del recinto de biblioteca.
-- Reservas en línea: Se gestionan mediante el catálogo OPAC (Acceso Identificado) o solicitando confirmación de disponibilidad cuando todos los ejemplares están prestados.
-- Sanciones por retraso: El incumplimiento en la fecha de devolución genera suspensión temporal del servicio de préstamo a domicilio proporcional a los días de atraso.
+- Servicio de préstamo a domicilio: de 01 a 02 libros por día y 1 renovación.
+- Plazo: el máximo es 3 días; el préstamo puede renovarse siempre y cuando haya ejemplares disponibles. La renovación no debe exceder la fecha de devolución (consultar el plazo en la biblioteca de su facultad).
+- Las obras literarias (novelas, cuentos, poesía, etc.) se prestan por 7 días, que pueden extenderse en casos excepcionales.
+- Las revistas, obras de referencia, videos y tesis se consultan solo en sala.
+- Los préstamos son personales e intransferibles. La atención es con el carné interno, carné universitario o DNI.
+- Procedimiento (Reglamento Interno de Biblioteca): 1) buscar el material en el catálogo AbsysNet por autor, título o materia y anotar su número de clasificación; 2) llenar la papeleta de pedido con los datos completos; 3) solicitar el libro adjuntando el carné único de alumno, DNI o carné universitario; 4) firmar la tarjeta del libro anotando la fecha de devolución; 5) verificar el estado del material al recibirlo e informar si está deteriorado.
+- Retraso: 3 días de suspensión por cada día de retraso. Quien no devuelva el libro a tiempo no podrá matricularse en el siguiente semestre.

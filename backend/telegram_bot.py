@@ -4,7 +4,7 @@
 2. Agrega TELEGRAM_BOT_TOKEN=<token> en backend/.env
 3. python telegram_bot.py
 
-Comandos: /start, /nuevo (nueva conversación), /historial, /ayuda
+Comandos: /start, /nuevo (nueva conversación), /ayuda
 """
 import asyncio
 import html
@@ -13,7 +13,6 @@ import re
 import sys
 import time
 
-import memoria
 from agente import responder
 from config import TELEGRAM_BOT_TOKEN
 
@@ -22,8 +21,10 @@ NOMBRES_TOOLS = {
     "consultar_disponibilidad_local": "Catálogo URP",
     "consultar_open_library": "Open Library",
     "enviar_correo_biblioteca": "Correo",
-    "calcular_multa": "Multas",
+    "calcular_sancion": "Sanciones",
     "recomendar_libros": "Recomendaciones",
+    "ver_horarios_reserva": "Horarios",
+    "reservar": "Reservas",
 }
 LIMITE_TELEGRAM = 4096
 
@@ -33,10 +34,11 @@ BIENVENIDA = (
     "📖 Reglamentos, horarios, tesis y libros exclusivos\n"
     "🔎 Disponibilidad de libros en el catálogo\n"
     "🌐 Búsquedas en Open Library por ISBN o autor\n"
-    "🧾 Cálculo de multas\n"
+    "🧾 Sanciones por retraso\n"
+    "📅 Reservas de libros y espacios\n"
     "✨ Recomendaciones de lectura\n"
     "✉️ Correos de reserva\n\n"
-    "Escríbeme tu pregunta. Comandos: /nuevo · /historial · /ayuda"
+    "Escríbeme tu pregunta. Comandos: /nuevo · /ayuda"
 )
 
 
@@ -82,10 +84,9 @@ def _cliente(chat_id: int) -> str:
 
 
 def _sesion_actual(chat_id: int, chat_data: dict) -> str:
-    """Conversación activa del chat; tras reiniciar el bot retoma la última guardada."""
+    """Conversación activa del chat (sin historial: tras reiniciar el bot empieza una nueva)."""
     if "sesion" not in chat_data:
-        previas = memoria.sesiones(_cliente(chat_id), limite=1)
-        chat_data["sesion"] = previas[0]["id"] if previas else f"tg-{chat_id}-{int(time.time())}"
+        chat_data["sesion"] = f"tg-{chat_id}-{int(time.time())}"
     return chat_data["sesion"]
 
 
@@ -103,15 +104,6 @@ def main() -> None:
     async def nuevo(update: Update, context: ContextTypes.DEFAULT_TYPE):
         context.chat_data["sesion"] = f"tg-{update.effective_chat.id}-{int(time.time())}"
         await update.message.reply_text("🆕 Empecemos una conversación nueva. ¿En qué te ayudo?")
-
-    async def historial(update: Update, context: ContextTypes.DEFAULT_TYPE):
-        previas = memoria.sesiones(_cliente(update.effective_chat.id), limite=5)
-        if not previas:
-            await update.message.reply_text("Aún no tienes conversaciones guardadas.")
-            return
-        lineas = [f"• {html.escape(s['titulo'])} <i>({s['turnos']} mensajes)</i>" for s in previas]
-        await update.message.reply_text("🗂 <b>Tus últimas conversaciones</b>\n\n" + "\n".join(lineas),
-                                        parse_mode=ParseMode.HTML)
 
     async def mensaje(update: Update, context: ContextTypes.DEFAULT_TYPE):
         chat_id = update.effective_chat.id
@@ -136,7 +128,6 @@ def main() -> None:
     app = Application.builder().token(TELEGRAM_BOT_TOKEN).build()
     app.add_handler(CommandHandler(["start", "ayuda"], start))
     app.add_handler(CommandHandler("nuevo", nuevo))
-    app.add_handler(CommandHandler("historial", historial))
     app.add_handler(MessageHandler(filters.TEXT & ~filters.COMMAND, mensaje))
     app.add_error_handler(error)
     print("Bot de Telegram en ejecución. Ctrl+C para detener.")

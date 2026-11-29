@@ -14,7 +14,6 @@ export type Mensaje = {
   latencia_ms?: number | null;
   error?: boolean;
 };
-export type SesionResumen = { id: string; canal: string; titulo: string; actualizada: string; turnos: number };
 export type Libro = {
   codigo_urp: string;
   isbn: string | null;
@@ -39,23 +38,6 @@ export type Metricas = {
 export type Conexion = { estado: "verificando" | "en_linea" | "sin_conexion"; modelo?: string };
 export type EstadoAgente = "listo" | "pensando" | "respondio";
 
-type MensajeGuardado = Omit<Mensaje, "error"> & { estado: string };
-
-// localStorage puede fallar (modo privado, almacenamiento bloqueado): la app sigue funcionando sin él.
-const leer = (k: string) => {
-  try {
-    return localStorage.getItem(k);
-  } catch {
-    return null;
-  }
-};
-const escribir = (k: string, v: string | null) => {
-  try {
-    if (v === null) localStorage.removeItem(k);
-    else localStorage.setItem(k, v);
-  } catch {}
-};
-
 export async function pedir<T>(ruta: string, init?: RequestInit): Promise<T> {
   const r = await fetch(`${API_URL}${ruta}`, init);
   if (!r.ok) throw new Error(`HTTP ${r.status}`);
@@ -68,75 +50,32 @@ const JSON_POST = (cuerpo: unknown): RequestInit => ({
   body: JSON.stringify(cuerpo),
 });
 
-/** Estado del agente: conversación activa, historial guardado y métricas. */
+/** Estado del agente: conversación activa y métricas.
+ *  La conversación vive solo en memoria: no hay historial ni login de usuario, así que al recargar
+ *  o cerrar la página empieza una nueva y nadie más puede leerla desde el navegador. */
 export function usePalma() {
-  const [cliente, setCliente] = useState<string | null>(null);
   const [sesionId, setSesionId] = useState<string | null>(null);
   const [mensajes, setMensajes] = useState<Mensaje[]>([]);
   const [cargando, setCargando] = useState(false);
   const [conexion, setConexion] = useState<Conexion>({ estado: "verificando" });
-  const [sesiones, setSesiones] = useState<SesionResumen[]>([]);
   const [metricas, setMetricas] = useState<Metricas | null>(null);
 
-  const refrescar = useCallback((c: string | null) => {
-    if (c)
-      pedir<SesionResumen[]>(`/sesiones?cliente=${encodeURIComponent(c)}`).then(setSesiones).catch(() => {});
+  const refrescar = useCallback(() => {
     pedir<Metricas>("/metricas").then(setMetricas).catch(() => {});
   }, []);
 
-  const cargarSesion = useCallback(async (id: string) => {
-    try {
-      const d = await pedir<{ mensajes: MensajeGuardado[] }>(`/sesiones/${encodeURIComponent(id)}`);
-      setMensajes(d.mensajes.map(({ estado, ...m }) => ({ ...m, error: m.rol === "agente" && estado !== "ok" })));
-    } catch {
-      setMensajes([]);
-    }
-  }, []);
-
-  // Al abrir la página: id anónimo del navegador, última conversación y estado del servidor.
+  // Al abrir la página: estado del servidor y métricas.
   useEffect(() => {
-    let c = leer("palma-cliente");
-    if (!c) {
-      c = crypto.randomUUID();
-      escribir("palma-cliente", c);
-    }
-    const ultima = leer("palma-sesion");
-    Promise.resolve().then(() => {
-      setCliente(c);
-      if (ultima) {
-        setSesionId(ultima);
-        cargarSesion(ultima);
-      }
-      refrescar(c);
-    });
+    refrescar();
     pedir<{ modelo: string }>("/health")
       .then((d) => setConexion({ estado: "en_linea", modelo: d.modelo }))
       .catch(() => setConexion({ estado: "sin_conexion" }));
-  }, [cargarSesion, refrescar]);
-
-  const abrir = useCallback(
-    (id: string) => {
-      setSesionId(id);
-      escribir("palma-sesion", id);
-      cargarSesion(id);
-    },
-    [cargarSesion],
-  );
+  }, [refrescar]);
 
   const nueva = useCallback(() => {
     setSesionId(null);
-    escribir("palma-sesion", null);
     setMensajes([]);
   }, []);
-
-  const borrar = useCallback(
-    async (id: string) => {
-      await fetch(`${API_URL}/sesiones/${encodeURIComponent(id)}`, { method: "DELETE" }).catch(() => {});
-      if (id === sesionId) nueva();
-      refrescar(cliente);
-    },
-    [sesionId, cliente, nueva, refrescar],
-  );
 
   const enviar = useCallback(
     async (texto: string): Promise<Mensaje | null> => {
@@ -146,7 +85,6 @@ export function usePalma() {
       if (!id) {
         id = crypto.randomUUID();
         setSesionId(id);
-        escribir("palma-sesion", id);
       }
       setMensajes((m) => [...m, { rol: "usuario", texto }]);
       setCargando(true);
@@ -157,7 +95,7 @@ export function usePalma() {
           fuentes: Fuente[];
           materiales: string[];
           latencia_ms: number;
-        }>("/chat", JSON_POST({ session_id: id, mensaje: texto, cliente }));
+        }>("/chat", JSON_POST({ session_id: id, mensaje: texto }));
         const nuevo: Mensaje = {
           rol: "agente",
           texto: d.respuesta,
@@ -168,7 +106,7 @@ export function usePalma() {
         };
         setMensajes((m) => [...m, nuevo]);
         setConexion((c) => ({ ...c, estado: "en_linea" }));
-        refrescar(cliente);
+        refrescar();
         return nuevo;
       } catch (e) {
         setConexion((c) => ({ ...c, estado: "sin_conexion" }));
@@ -185,20 +123,20 @@ export function usePalma() {
         setCargando(false);
       }
     },
-    [cargando, sesionId, cliente, refrescar],
+    [cargando, sesionId, refrescar],
   );
 
   const ultima = [...mensajes].reverse().find((m) => m.rol === "agente" && !m.error);
   const estado: EstadoAgente = cargando ? "pensando" : ultima ? "respondio" : "listo";
 
-  return { sesionId, mensajes, cargando, conexion, sesiones, metricas, ultima, estado, enviar, nueva, abrir, borrar };
+  return { mensajes, cargando, conexion, metricas, ultima, estado, enviar, nueva };
 }
 
 export type Palma = ReturnType<typeof usePalma>;
 
 /** Secciones del portal que corresponden a cada sección de los documentos RAG. */
 const SECCION_PORTAL: [RegExp, string][] = [
-  [/HORARIOS|FAQ_HORARIOS/, "espacios"],
+  [/HORARIOS|SALAS/, "espacios"],
   [/MULTA|SUSPENSION|DEUDAS|PERDIDA/, "multas"],
   [/TESIS|REPOSITORIO|CITAS/, "tesis"],
   [/EXCLUSIVOS/, "exclusivos"],
