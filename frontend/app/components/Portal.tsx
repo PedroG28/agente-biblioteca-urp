@@ -22,50 +22,49 @@ type Espacio = {
   nombre: string;
   foto: string;
   texto: string;
-  horario: { semana: Rango; sabado?: Rango };
+  horario?: { semana: Rango; sabado?: Rango }; // sin horario fijo no se muestra "abierto/cerrado"
   lineas: [string, string][];
 };
 const h = (hh: number, mm = 0) => hh * 60 + mm;
 const ESPACIOS: Espacio[] = [
   {
-    id: "sala-general", nombre: "Sala General y de Lectura", foto: "/fotos/sala-general.jpg",
-    texto: "Colección general, lectura en sala y préstamo a domicilio para toda la comunidad URP.",
-    horario: { semana: [h(8), h(21)], sabado: [h(8), h(17)] },
-    lineas: [["Lunes a viernes", "8:00 – 21:00"], ["Sábados", "8:00 – 17:00"]],
+    id: "piso-1", nombre: "Humanidades", foto: "/fotos/sala-general.jpg",
+    texto: "1er piso · Sala de Humanidades, Hemeroteca, Referencia y la colección Rada Jordán y Miró Quesada. Anexo 4167.",
+    horario: { semana: [h(8), h(22)], sabado: [h(8), h(17)] },
+    lineas: [["Lunes a viernes", "8:00 – 22:00"], ["Sábados", "8:00 – 17:00"]],
   },
   {
-    id: "colecciones", nombre: "Hemeroteca y Colecciones Exclusivas", foto: "/fotos/colecciones.jpg",
-    texto: "Revistas, patrimonio bibliográfico y Fondo Editorial URP. Ingreso con carné o DNI.",
-    horario: { semana: [h(8, 30), h(18)] },
-    lineas: [["Lunes a viernes", "8:30 – 18:00"]],
+    id: "piso-2", nombre: "Tecnología y Tesis", foto: "/fotos/sala-de-tesis.jpg",
+    texto: "2do piso · Sala de Tecnología con estantería abierta y Sala de Tesis (solo lectura en sala). Anexo 4236.",
+    horario: { semana: [h(8), h(22)], sabado: [h(8), h(17)] },
+    lineas: [["Lunes a viernes", "8:00 – 22:00"], ["Sábados", "8:00 – 17:00"]],
   },
   {
-    id: "sala-tesis", nombre: "Sala de Tesis y Repositorio", foto: "/fotos/sala-de-tesis.jpg",
-    texto: "Tesis físicas solo en sala. El repositorio digital está abierto las 24 horas.",
-    horario: { semana: [h(8, 30), h(19)] },
-    lineas: [["Lunes a viernes", "8:30 – 19:00"]],
+    id: "piso-3", nombre: "Ciencias", foto: "/fotos/colecciones.jpg",
+    texto: "3er piso · Estantería cerrada: Matemática, Física, Química y Biología, con módulos de lectura y cómputo. Anexo 4294.",
+    lineas: [["Turno mañana", "desde 8:00"], ["Turno tarde", "cerrado (sin personal)"]],
   },
 ];
 const ARTICULOS = [
   {
-    id: "prestamos", titulo: "Préstamo a domicilio", cifra: "3 libros · 7 días",
-    texto: "Los estudiantes de pregrado llevan hasta tres libros por siete días calendario, renovables por siete días más si nadie los ha reservado. Posgrado y docentes: cinco libros por catorce días.",
-    pregunta: "¿Cómo renuevo un préstamo a domicilio?",
+    id: "prestamos", titulo: "Préstamo a domicilio", cifra: "1 a 2 libros · 1 renovación",
+    texto: "Se prestan de uno a dos libros por día, por un máximo de 3 días y con una renovación si hay ejemplares disponibles. Las obras literarias se prestan por 7 días. El préstamo es personal: carné URP, carné universitario o DNI.",
+    pregunta: "¿Por cuántos días me prestan un libro?",
   },
   {
-    id: "multas", titulo: "Multas y sanciones", cifra: "S/ 1.50 por día",
-    texto: "Cada libro devuelto fuera de plazo genera S/ 1.50 por día de retraso y un día de suspensión del préstamo a domicilio. Con deudas pendientes no se emite la constancia de no adeudo.",
-    pregunta: "Devolví un libro con 4 días de retraso, ¿cuánto pago?",
+    id: "multas", titulo: "Sanciones por retraso", cifra: "3 días de suspensión por día",
+    texto: "Por cada día de retraso se suspende el préstamo a domicilio durante tres días. No hay multa en dinero, pero si no devuelves el libro a tiempo no podrás matricularte en el siguiente semestre.",
+    pregunta: "Devolví un libro con 4 días de retraso, ¿qué sanción tengo?",
   },
   {
     id: "tesis", titulo: "Consulta de tesis", cifra: "Solo en sala",
-    texto: "Las tesis físicas se consultan únicamente en la Sala de Tesis, presentando el carné vigente. Está prohibida su reproducción total sin autorización del autor.",
+    texto: "Las tesis de pregrado y posgrado se consultan únicamente en la Sala de Tesis (2do piso). No está permitido fotocopiar ninguna tesis. Las de Medicina están en formato digital en cibertesisURP.",
     pregunta: "¿Qué necesito para consultar una tesis?",
   },
   {
-    id: "exclusivos", titulo: "Libros exclusivos URP", cifra: "Consulta controlada",
-    texto: "Ediciones especiales, patrimonio histórico y publicaciones del Fondo Editorial se consultan en sala especializada, previa reserva o verificación de disponibilidad.",
-    pregunta: "¿Qué libros exclusivos URP tienen?",
+    id: "exclusivos", titulo: "Colecciones especiales", cifra: "Lectura interna",
+    texto: "La colección Rada Jordán y Miró Quesada (derecho, literatura, filosofía, física, arte e historia) y la Ugarte Chamorro se leen solo en sala, igual que revistas, obras de referencia y videos.",
+    pregunta: "¿Qué colecciones especiales tiene la biblioteca?",
   },
 ];
 
@@ -98,6 +97,7 @@ const hora = (m: number) => `${Math.floor(m / 60)}:${String(m % 60).padStart(2, 
 function estadoEspacio(e: Espacio, ahora: Date | null): { abierto: boolean; texto: string } | null {
   if (!ahora) return null;
   const { dia, minutos } = enLima(ahora);
+  if (!e.horario) return null;
   const rango = dia >= 1 && dia <= 5 ? e.horario.semana : dia === 6 ? e.horario.sabado : undefined;
   if (rango && minutos >= rango[0] && minutos < rango[1]) return { abierto: true, texto: `Abierto · cierra ${hora(rango[1])}` };
   if (rango && minutos < rango[0]) return { abierto: false, texto: `Cerrado · abre hoy ${hora(rango[0])}` };
@@ -154,7 +154,7 @@ export default function Portal({ metricas, materiales, secciones, foco, onPregun
           {general && (
             <p className="mb-6 inline-flex w-fit items-center gap-2 rounded-full border border-white/25 bg-black/25 px-3 py-1.5 text-xs backdrop-blur">
               <span className={`size-2 rounded-full ${general.abierto ? "bg-[#5fd08f] shadow-[0_0_10px_#5fd08f]" : "bg-[#e5a54a]"}`} />
-              Sala General · {general.texto}
+              Biblioteca Central · {general.texto}
             </p>
           )}
           <p className="font-mono text-[11px] uppercase tracking-[0.28em] text-laton-claro [text-shadow:0_1px_10px_rgb(0_0_0/0.9)]">Sistema de Bibliotecas<span className="hidden sm:inline"> · Universidad Ricardo Palma</span></p>
@@ -198,7 +198,7 @@ export default function Portal({ metricas, materiales, secciones, foco, onPregun
       {/* ---------- Espacios y horarios ---------- */}
       <section id="espacios" className="scroll-mt-4">
         <div className="mx-auto max-w-6xl px-5 py-20 lg:px-10">
-          <Encabezado numero="I" etiqueta="Espacios y horarios" titulo="Tres salas, un mismo silencio"
+          <Encabezado numero="I" etiqueta="Espacios y horarios" titulo="Tres pisos, un mismo silencio"
             citado={secciones.has("espacios")} />
           <ul className="mt-12 grid gap-6 md:grid-cols-3">
             {ESPACIOS.map((e, i) => {
@@ -238,7 +238,7 @@ export default function Portal({ metricas, materiales, secciones, foco, onPregun
       {/* ---------- Reglamento ---------- */}
       <section id="reglamento" className="scroll-mt-4 border-y border-borde bg-superficie">
         <div className="mx-auto grid max-w-6xl gap-12 px-5 py-20 lg:grid-cols-[0.85fr_1.15fr] lg:px-10">
-          <div className="lg:sticky lg:top-8 lg:self-start">
+          <div className="lg:self-start">
             <Encabezado numero="II" etiqueta="Reglamento" titulo="Las reglas de la casa" />
             <p className="mt-5 max-w-sm leading-relaxed text-tenue">
               Lo esencial del Reglamento del Sistema de Bibliotecas. Palma conoce el texto completo: pregúntale por
@@ -283,12 +283,13 @@ export default function Portal({ metricas, materiales, secciones, foco, onPregun
         <div className="mx-auto grid max-w-6xl gap-10 px-5 py-14 text-sm sm:grid-cols-[1.2fr_1fr_1fr] lg:px-10">
           <div>
             <Image src="/urp-logo-blanco.png" alt="Universidad Ricardo Palma" width={640} height={208} className="h-11 w-auto" />
-            <p className="mt-4 max-w-xs leading-relaxed">Biblioteca Central · Av. Benavides 5440, Santiago de Surco, Lima, Perú.</p>
+            <p className="mt-4 max-w-xs leading-relaxed">Biblioteca Central · Pabellón A, pisos 1 a 3 · Av. Benavides 5440, Santiago de Surco, Lima, Perú.</p>
           </div>
           <div>
             <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-laton">Contacto</p>
-            <p className="mt-3">Central: 708-0000</p>
-            <p>atencion@urp.edu.pe</p>
+            <p className="mt-3">Central: (01) 708-0000 · anexo 4226</p>
+            <p>biblioteca@urp.edu.pe</p>
+            <p className="mt-2">Externos y egresados: miércoles 9:00 – 20:00</p>
           </div>
           <div>
             <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-laton">Sobre este sitio</p>

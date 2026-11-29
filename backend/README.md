@@ -1,7 +1,7 @@
 # Palma — agente de la Biblioteca URP (motor en Python)
 
 Agente inteligente de la Biblioteca Central de la Universidad Ricardo Palma.
-Responde sobre reglamentos de préstamo, horarios, multas, tesis, libros exclusivos y el
+Responde sobre reglamentos de préstamo, horarios, sanciones, tesis, colecciones especiales y el
 catálogo interno. Usa **Gemini** (LLM + embeddings), **RAG híbrido** (FAISS + BM25) sobre
 documentos locales, **6 tools** con function calling manual y **memoria persistente** en SQLite.
 Se usa desde la web (API FastAPI + `../frontend`), Telegram o la consola.
@@ -17,9 +17,10 @@ Se usa desde la web (API FastAPI + `../frontend`), Telegram o la consola.
                                   │                  ├─ consultar_disponibilidad_local ─► catalogo_urp.db
                                   │                  ├─ recomendar_libros ─► catalogo_urp.db
                                   │                  ├─ consultar_open_library ─► API Open Library
-                                  │                  ├─ calcular_multa
-                                  │                  └─ enviar_correo_biblioteca ─► SMTP (o simulado)
-                                  └─ memoria.py ─► conversaciones.db (historial, métricas)
+                                  │                  ├─ calcular_sancion
+                                  │                  ├─ enviar_correo_biblioteca ─► SMTP (o simulado)
+                                  │                  └─ ver_horarios_reserva / reservar ─► reservas.py ─► reservas.db
+                                  └─ memoria.py ─► conversaciones.db (contexto del agente, métricas)
 ```
 
 ## Instalación
@@ -40,7 +41,8 @@ Edita `.env` y coloca tu `GOOGLE_API_KEY`.
 ## Ejecución
 
 ```bash
-python crear_bd.py                   # (re)crea data/catalogo_urp.db; solo hace falta si cambias el catálogo
+python importar_catalogo.py          # (opcional) trae libros reales del catálogo AbsysNet de la URP al JSON
+python crear_bd.py                   # (re)crea data/catalogo_urp.db: 12 registros del notebook + los reales
 python casos_prueba.py --offline     # pruebas sin llamar a Gemini (tools, RAG, memoria, Telegram)
 python casos_prueba.py               # 13 casos completos con Gemini
 python agente.py                     # chat interactivo por consola
@@ -52,7 +54,7 @@ python telegram_bot.py               # bot de Telegram (requiere TELEGRAM_BOT_TO
 
 1. En Telegram, habla con **@BotFather** → `/newbot` → copia el token.
 2. Agrega `TELEGRAM_BOT_TOKEN=<token>` en `.env`.
-3. `python telegram_bot.py` y escríbele a tu bot. Comandos: `/nuevo`, `/historial`, `/ayuda`.
+3. `python telegram_bot.py` y escríbele a tu bot. Comandos: `/nuevo`, `/ayuda`.
 
 Usa el mismo agente y la misma memoria que la web; sus consultas aparecen en las métricas.
 
@@ -84,7 +86,7 @@ Así el LLM no recibe contexto irrelevante. El índice se reconstruye solo si ca
 
 **Memoria persistente (`memoria.py`).** Cada turno se guarda en `data/conversaciones.db`
 (pregunta, respuesta, tools, fuentes, latencia y estado). Si el servidor se reinicia, la
-conversación se reconstruye desde la base de datos. Las mismas tablas alimentan el historial y las
+conversación se reconstruye desde la base de datos. Las mismas tablas alimentan las
 métricas.
 
 **Errores.** Si Gemini responde 429 (cuota agotada), el agente devuelve un mensaje amable y
@@ -102,7 +104,10 @@ restaura la memoria. Los errores 5xx transitorios se reintentan automáticamente
 | `rag.py` | Fragmentación, embeddings, FAISS, BM25, fusión RRF y umbral |
 | `tools.py` | Las 6 herramientas que el agente puede invocar |
 | `agente.py` | Chat con memoria y bucle de function calling manual (`responder`) |
-| `memoria.py` | Conversaciones, historial y métricas en SQLite |
+| `memoria.py` | Contexto de cada conversación y métricas en SQLite |
+| `reservas.py` | Reservas de libros y espacios por bloques de 1 hora según el horario oficial URP |
+| `importar_catalogo.py` | Importa libros reales del catálogo AbsysNet de la URP |
+| `actualizar_catalogo.py` | Vuelve a importar el catálogo cada `CATALOGO_REFRESCO_HORAS` (24 h por defecto) mientras corre la API |
 | `api.py` | API FastAPI que consume el frontend |
 | `telegram_bot.py` | Bot de Telegram |
 | `crear_bd.py` | Crea el catálogo SQLite de forma reproducible |

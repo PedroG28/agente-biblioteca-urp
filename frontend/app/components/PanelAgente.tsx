@@ -4,11 +4,11 @@ import { FormEvent, KeyboardEvent, useEffect, useRef, useState } from "react";
 import ReactMarkdown from "react-markdown";
 import { type Mensaje, type Palma, seccionesCitadas } from "../lib/palma";
 import { HERRAMIENTAS, Icono, nombreHerramienta } from "./herramientas";
-import { Nucleo, RedFila, RedRadial, textoEstado } from "./RedAgente";
+import { Nucleo, RedFila, textoEstado } from "./RedAgente";
 
 type Props = {
   palma: Palma;
-  onCerrar?: () => void; // solo en móvil (panel a pantalla completa)
+  onCerrar?: () => void;
   onVerEnPortal: (m: Mensaje) => void;
   onRespuesta?: (m: Mensaje) => void;
 };
@@ -18,17 +18,8 @@ const nombreFuente = (f: string) =>
     ? "Catálogo interno URP"
     : f.replace(/_urp\.txt$|\.txt$/, "").replace(/_/g, " ").replace(/^\w/, (c) => c.toUpperCase());
 
-const fechaRelativa = (iso: string) => {
-  const min = Math.round((Date.now() - new Date(iso).getTime()) / 60000);
-  if (min < 1) return "ahora";
-  if (min < 60) return `hace ${min} min`;
-  if (min < 1440) return `hace ${Math.round(min / 60)} h`;
-  return new Date(iso).toLocaleDateString("es-PE", { day: "numeric", month: "short" });
-};
-
 export default function PanelAgente({ palma, onCerrar, onVerEnPortal, onRespuesta }: Props) {
-  const { mensajes, cargando, conexion, estado, ultima, sesiones, sesionId } = palma;
-  const [vista, setVista] = useState<"chat" | "historial">("chat");
+  const { mensajes, cargando, conexion, estado, ultima } = palma;
   const [texto, setTexto] = useState("");
   const finRef = useRef<HTMLDivElement>(null);
   const campoRef = useRef<HTMLTextAreaElement>(null);
@@ -41,7 +32,6 @@ export default function PanelAgente({ palma, onCerrar, onVerEnPortal, onRespuest
   async function enviar(pregunta: string) {
     if (!pregunta.trim() || cargando) return;
     setTexto("");
-    setVista("chat");
     const m = await palma.enviar(pregunta);
     if (m) onRespuesta?.(m);
     campoRef.current?.focus();
@@ -75,44 +65,27 @@ export default function PanelAgente({ palma, onCerrar, onVerEnPortal, onRespuest
             </div>
           </div>
           <div className="flex items-center gap-1">
-            <button onClick={() => { palma.nueva(); setVista("chat"); campoRef.current?.focus(); }}
+            <button onClick={() => { palma.nueva(); campoRef.current?.focus(); }}
               disabled={cargando || mensajes.length === 0} title="Nueva conversación" aria-label="Nueva conversación"
               className="grid size-9 place-items-center rounded-full text-white/80 transition hover:bg-white/10 hover:text-white disabled:opacity-35">
               <Icono id="nuevo" className="size-[18px]" />
             </button>
             {onCerrar && (
-              <button onClick={onCerrar} aria-label="Cerrar panel de Palma"
-                className="grid size-9 place-items-center rounded-full text-white/80 transition hover:bg-white/10 hover:text-white lg:hidden">
+              <button onClick={onCerrar} aria-label="Cerrar el chat" title="Cerrar"
+                className="grid size-9 place-items-center rounded-full text-white/80 transition hover:bg-white/10 hover:text-white">
                 <Icono id="cerrar" className="size-[18px]" />
               </button>
             )}
           </div>
         </div>
 
-        {mensajes.length === 0 && vista === "chat" ? (
-          <div className="flex justify-center py-2">
-            <RedRadial estado={estado} usadas={usadas} tam={280} />
-          </div>
-        ) : (
-          <div className="px-5 pt-4">
-            <RedFila estado={estado} usadas={usadas} />
-          </div>
-        )}
-
-        <nav className="mt-3 flex gap-1 px-4" aria-label="Vistas del panel">
-          {(["chat", "historial"] as const).map((v) => (
-            <button key={v} onClick={() => setVista(v)} aria-current={vista === v ? "page" : undefined}
-              className={`rounded-t-xl px-4 py-2 text-sm transition ${vista === v ? "bg-papel font-medium text-tinta" : "text-white/70 hover:text-white"}`}>
-              {v === "chat" ? "Conversación" : `Historial${sesiones.length ? ` · ${sesiones.length}` : ""}`}
-            </button>
-          ))}
-        </nav>
+        <div className="px-5 pb-4 pt-4">
+          <RedFila estado={estado} usadas={usadas} />
+        </div>
       </header>
 
-      <main className="min-h-0 flex-1 overflow-y-auto" aria-live="polite">
-        {vista === "historial" ? (
-          <Historial palma={palma} sesionId={sesionId} onAbrir={(id) => { palma.abrir(id); setVista("chat"); }} />
-        ) : mensajes.length === 0 ? (
+      <main className="min-h-0 flex-1 overflow-y-auto overscroll-contain" aria-live="polite">
+        {mensajes.length === 0 ? (
           <Sugerencias onElegir={enviar} deshabilitado={cargando} />
         ) : (
           <ol className="space-y-6 px-5 py-5">
@@ -156,10 +129,11 @@ export default function PanelAgente({ palma, onCerrar, onVerEnPortal, onRespuest
 function Sugerencias({ onElegir, deshabilitado }: { onElegir: (p: string) => void; deshabilitado: boolean }) {
   return (
     <div className="px-5 py-5">
-      <p className="text-sm text-tenue">
-        Soy el agente de la Biblioteca Central. Consulto reglamentos, reviso el catálogo, calculo multas y gestiono
-        reservas. Prueba con:
+      <p className="max-w-[88%] rounded-2xl rounded-bl-md bg-superficie px-4 py-3 text-[15px] leading-relaxed text-tinta shadow-[inset_0_0_0_1px_var(--borde)]">
+        ¡Hola! Soy <strong>Palma</strong>, el agente de la Biblioteca Central. ¿En qué te ayudo? Consulto reglamentos,
+        reviso el catálogo, calculo sanciones por retraso y gestiono reservas.
       </p>
+      <p className="mt-4 text-xs text-tenue">Puedes empezar con:</p>
       <ul className="mt-4 space-y-2">
         {HERRAMIENTAS.map((h) => (
           <li key={h.id}>
@@ -177,29 +151,6 @@ function Sugerencias({ onElegir, deshabilitado }: { onElegir: (p: string) => voi
         ))}
       </ul>
     </div>
-  );
-}
-
-function Historial({ palma, sesionId, onAbrir }: { palma: Palma; sesionId: string | null; onAbrir: (id: string) => void }) {
-  if (palma.sesiones.length === 0)
-    return <p className="px-5 py-8 text-center text-sm text-tenue">Aún no tienes conversaciones guardadas.</p>;
-  return (
-    <ul className="space-y-1 p-3">
-      {palma.sesiones.map((s) => (
-        <li key={s.id} className={`group flex items-center gap-2 rounded-xl pr-1 transition ${s.id === sesionId ? "bg-verde/10" : "hover:bg-superficie"}`}>
-          <button onClick={() => onAbrir(s.id)} className="min-w-0 flex-1 px-3 py-2.5 text-left">
-            <span className="block truncate text-sm text-tinta">{s.titulo}</span>
-            <span className="block text-xs text-tenue">
-              {fechaRelativa(s.actualizada)} · {s.turnos} {s.turnos === 1 ? "pregunta" : "preguntas"}
-            </span>
-          </button>
-          <button onClick={() => palma.borrar(s.id)} aria-label={`Eliminar conversación: ${s.titulo}`}
-            className="grid size-8 shrink-0 place-items-center rounded-lg text-tenue opacity-0 transition hover:bg-red-500/10 hover:text-red-600 focus:opacity-100 group-hover:opacity-100">
-            <Icono id="borrar" className="size-4" />
-          </button>
-        </li>
-      ))}
-    </ul>
   );
 }
 

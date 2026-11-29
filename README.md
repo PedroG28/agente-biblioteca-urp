@@ -2,7 +2,7 @@
 
 Proyecto final del curso **Redes Neuronales Artificiales** (Universidad Ricardo Palma).
 
-Palma es un agente que responde sobre reglamentos de préstamo, horarios, multas, tesis, libros
+Palma es un agente que responde sobre reglamentos de préstamo, horarios, sanciones, tesis, libros
 exclusivos y el catálogo interno de la Biblioteca Central de la URP. Usa **Gemini** como LLM,
 **RAG híbrido** (FAISS + BM25) sobre documentos locales, **6 tools** con function calling y
 **memoria persistente**. Se usa desde un portal web, Telegram o la consola.

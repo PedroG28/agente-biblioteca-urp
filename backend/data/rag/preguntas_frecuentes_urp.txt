@@ -1,18 +1,23 @@
 [SECCION: FAQ_PRESTAMOS]
-- ¿Qué necesito para pedir un libro prestado? Tener matrícula o vínculo vigente con la URP y presentar el carné universitario en el mostrador de préstamo.
-- ¿Cuántos libros puedo llevar a casa? Pregrado: hasta 3 libros por 7 días calendario. Posgrado y docentes: hasta 5 libros por 14 días calendario.
-- ¿Puedo renovar un préstamo? Sí, los estudiantes de pregrado pueden renovar por 7 días adicionales si el libro no tiene una reserva previa de otro usuario. La renovación se solicita antes del vencimiento.
-- ¿Qué pasa si todos los ejemplares están prestados? Puedes reservarlo en el catálogo OPAC o pedir al asistente que envíe un correo de reserva o aviso de disponibilidad.
-- ¿Puedo llevar a casa una tesis o un libro exclusivo URP? No. Las tesis físicas y los libros exclusivos URP son solo de consulta en sala.
+- ¿Qué necesito para acceder a los servicios de las bibliotecas? Para consultar los recursos de información se requiere carné de la URP, o en su defecto carné universitario o DNI.
+- ¿Hasta cuántos días puedo retirar un libro? El máximo es 3 días; el préstamo puede renovarse siempre y cuando se encuentren disponibles los ejemplares. Las obras literarias se prestan por 7 días.
+- ¿Cuántos libros puedo llevar? De 01 a 02 libros por día, con 1 renovación.
+- ¿Se puede pedir un préstamo con el carné o DNI de otra persona? No, el uso del documento es únicamente personal.
+- ¿Cómo se solicita un libro, revista o información? Busca en el catálogo en línea AbsysNet; si no sabes cómo hacerlo, pide ayuda al personal de los módulos de atención de cada sala.
+- ¿Cómo encuentro un artículo de revista? En el catálogo AbsysNet, opción analítica (título de la revista, autor, número y año); las revistas están en la Sala de Hemeroteca. También en las bases de datos.
 
-[SECCION: FAQ_MULTAS]
-- ¿Cuánto pago si devuelvo tarde un libro? S/ 1.50 por cada día calendario de retraso y por cada libro, además de un día de suspensión del préstamo a domicilio por cada día de retraso.
-- ¿Dónde pago la multa? En Caja de la Universidad; luego se presenta el comprobante en el mostrador de préstamo.
+[SECCION: FAQ_SUSPENSION]
+- ¿Qué pasa si devuelvo tarde un libro? Se aplican 3 días de suspensión del préstamo a domicilio por cada día de retraso. Si no lo devuelves a tiempo, no podrás matricularte en el siguiente semestre.
+- ¿Hay multa en dinero? La información oficial de la Biblioteca Central no establece multas económicas; la sanción es la suspensión.
 
 [SECCION: FAQ_HORARIOS_Y_ACCESO]
-- ¿La biblioteca abre los domingos? No. La Biblioteca Central atiende de lunes a viernes de 08:00 a.m. a 09:00 p.m. y los sábados de 08:00 a.m. a 05:00 p.m.
-- ¿Pueden ingresar visitantes externos? Solo para consulta en sala, previa identificación con DNI y autorización del Sistema de Bibliotecas URP; no acceden a préstamo a domicilio.
-- ¿Hay acceso a recursos digitales fuera del campus? Sí, el Contenido Digital y las bases de datos suscritas están disponibles con las credenciales institucionales de la URP.
+- ¿Cuál es el horario? Usuarios internos: lunes a viernes de 8:00 a.m. a 10:00 p.m. y sábados de 8:00 a.m. a 5:00 p.m. Usuarios externos y egresados: miércoles de 9:00 a.m. a 8:00 p.m. Los domingos no hay atención.
+- ¿La Sala de Ciencias atiende en la tarde? No, el turno tarde está cerrado por falta de personal.
+- ¿Cuál es el horario de la biblioteca de Medicina? De 8:00 a.m. a 9:00 p.m.
+- ¿Pueden ingresar visitantes externos? Sí: personas sin vínculo con la URP, miembros del Consorcio ALTAMIRA y alumnos de otras universidades con carta de presentación (original y copia), los miércoles de 9:00 a.m. a 8:00 p.m.
+- ¿Puedo consultar el catálogo fuera del campus? Sí, el catálogo AbsysNet está en línea: https://biblioteca.urp.edu.pe/abnopac/
+- ¿Cómo accedo a las bases de datos? Desde la intranet de la URP, opción "Bases de Datos Académicos".
+- ¿Hay salas para grupos de estudio? Hay un espacio de estudio general, sin cubículos.
 
 [SECCION: FAQ_CONTACTO]
-- ¿Cómo contacto a la biblioteca? Por la central telefónica institucional 7080000 o el correo atencion@urp.edu.pe. La sede principal está en Av. Benavides 5440, Santiago de Surco, Lima.
+- ¿Cómo contacto a la biblioteca? Central telefónica (01) 708-0000 (Dirección anexo 4226; Humanidades, Hemeroteca y Referencia 4167; Tecnología y Tesis 4236; Ciencias 4294) o el correo biblioteca@urp.edu.pe. Está en el pabellón A, Av. Benavides 5440, Santiago de Surco, Lima.

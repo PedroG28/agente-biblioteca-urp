@@ -1,126 +1,156 @@
 {
-  "firma": "2b2000d4537e570ce5ca97aaca590ff865773667eb67f80226c6a464e39dc408",
+  "firma": "26b2f90b5ee740c4fad5dc7d85eeee0ff20becc59770b767a17affb294d32ff9",
   "modelo": "gemini-embedding-001",
   "fragmentos": [
     {
       "fuente": "multas_y_sanciones_urp.txt",
       "chunk_id": 0,
-      "seccion": "MULTAS_POR_DEVOLUCION_TARDIA",
-      "texto": "[SECCION: MULTAS_POR_DEVOLUCION_TARDIA]\n- La devolución fuera de plazo de material prestado a domicilio genera dos consecuencias acumulables: una multa económica y la suspensión temporal del servicio de préstamo a domicilio.\n- Tarifa de multa vigente: S/ 1.50 (un sol con cincuenta céntimos) por cada día calendario de retraso y por cada libro devuelto fuera de plazo.\n- Fórmula de cálculo: multa = días de retraso × S/ 1.50 × número de libros con retraso. Ejemplo: 5 días de retraso con 1 libro = S/ 7.50.\n- Los días se cuentan de forma calendario, incluyendo sábados, domingos y feriados.\n- La multa se paga en Caja de la Universidad Ricardo Palma; luego el usuario presenta el comprobante en el mostrador de préstamo para regularizar su cuenta."
+      "seccion": "SUSPENSION_POR_DEVOLUCION_TARDIA",
+      "texto": "[SECCION: SUSPENSION_POR_DEVOLUCION_TARDIA]\n- La sanción por devolver tarde un libro prestado a domicilio es la suspensión del servicio: 3 días de suspensión por cada día de retraso.\n- Ejemplo: 4 días de retraso = 12 días de suspensión del préstamo a domicilio.\n- La información oficial de la Biblioteca Central no establece multas en dinero: la sanción es de días de suspensión. Para cualquier caso particular, consultar en la Dirección de la Biblioteca (708-0000, anexo 4226) o en biblioteca@urp.edu.pe."
     },
     {
       "fuente": "multas_y_sanciones_urp.txt",
       "chunk_id": 1,
-      "seccion": "SUSPENSION_DEL_SERVICIO",
-      "texto": "[SECCION: SUSPENSION_DEL_SERVICIO]\n- Además de la multa, se suspende el préstamo a domicilio 1 día por cada día de retraso (suspensión proporcional a los días de atraso, según el Reglamento de Préstamo).\n- Durante la suspensión el usuario puede seguir usando la lectura en sala, la Sala de Tesis y los recursos digitales.\n- La reincidencia (tres o más devoluciones tardías en un mismo semestre académico) duplica los días de suspensión."
+      "seccion": "MATRICULA_Y_DEUDAS_PENDIENTES",
+      "texto": "[SECCION: MATRICULA_Y_DEUDAS_PENDIENTES]\n- Si el usuario no devuelve el libro a tiempo, no podrá matricularse en el siguiente semestre.\n- Los préstamos son personales e intransferibles: el titular del carné o DNI con que se retiró el libro es responsable de devolverlo."
     },
     {
       "fuente": "multas_y_sanciones_urp.txt",
       "chunk_id": 2,
-      "seccion": "PERDIDA_O_DANO_DEL_MATERIAL",
-      "texto": "[SECCION: PERDIDA_O_DANO_DEL_MATERIAL]\n- En caso de pérdida o daño, el usuario debe reponer un ejemplar de la misma edición o una edición más reciente en un plazo máximo de 15 días calendario.\n- Si el material no puede reponerse, se cobra su valor comercial actualizado más S/ 20.00 por gastos de procesamiento técnico.\n- La multa por retraso acumulada hasta la fecha de reporte de la pérdida también debe pagarse."
-    },
-    {
-      "fuente": "multas_y_sanciones_urp.txt",
-      "chunk_id": 3,
-      "seccion": "DEUDAS_PENDIENTES",
-      "texto": "[SECCION: DEUDAS_PENDIENTES]\n- Los usuarios con multas o materiales pendientes de devolución no pueden obtener la constancia de no adeudo de biblioteca, necesaria para trámites de grado, título, egreso o retiro.\n- Las deudas pendientes también bloquean nuevas reservas en línea en el catálogo OPAC hasta su regularización."
+      "seccion": "RESPONSABILIDAD_Y_PERDIDA_DEL_MATERIAL",
+      "texto": "[SECCION: RESPONSABILIDAD_Y_PERDIDA_DEL_MATERIAL]\n- Los usuarios internos y externos son responsables de los recursos de información en uso y bajo su tenencia, en las diversas modalidades del servicio.\n- Al recibir el material, el usuario debe verificar en qué estado se encuentra; si está deteriorado, debe informarlo a la persona que lo atiende.\n- La información oficial no detalla montos ni procedimientos por pérdida o daño; se deben consultar con la Dirección de la Biblioteca Central."
     },
     {
       "fuente": "preguntas_frecuentes_urp.txt",
       "chunk_id": 0,
       "seccion": "FAQ_PRESTAMOS",
-      "texto": "[SECCION: FAQ_PRESTAMOS]\n- ¿Qué necesito para pedir un libro prestado? Tener matrícula o vínculo vigente con la URP y presentar el carné universitario en el mostrador de préstamo.\n- ¿Cuántos libros puedo llevar a casa? Pregrado: hasta 3 libros por 7 días calendario. Posgrado y docentes: hasta 5 libros por 14 días calendario.\n- ¿Puedo renovar un préstamo? Sí, los estudiantes de pregrado pueden renovar por 7 días adicionales si el libro no tiene una reserva previa de otro usuario. La renovación se solicita antes del vencimiento.\n- ¿Qué pasa si todos los ejemplares están prestados? Puedes reservarlo en el catálogo OPAC o pedir al asistente que envíe un correo de reserva o aviso de disponibilidad.\n- ¿Puedo llevar a casa una tesis o un libro exclusivo URP? No. Las tesis físicas y los libros exclusivos URP son solo de consulta en sala."
+      "texto": "[SECCION: FAQ_PRESTAMOS]\n- ¿Qué necesito para acceder a los servicios de las bibliotecas? Para consultar los recursos de información se requiere carné de la URP, o en su defecto carné universitario o DNI.\n- ¿Hasta cuántos días puedo retirar un libro? El máximo es 3 días; el préstamo puede renovarse siempre y cuando se encuentren disponibles los ejemplares. Las obras literarias se prestan por 7 días.\n- ¿Cuántos libros puedo llevar? De 01 a 02 libros por día, con 1 renovación.\n- ¿Se puede pedir un préstamo con el carné o DNI de otra persona? No, el uso del documento es únicamente personal.\n- ¿Cómo se solicita un libro, revista o información? Busca en el catálogo en línea AbsysNet; si no sabes cómo hacerlo, pide ayuda al personal de los módulos de atención de cada sala."
     },
     {
       "fuente": "preguntas_frecuentes_urp.txt",
       "chunk_id": 1,
-      "seccion": "FAQ_MULTAS",
-      "texto": "[SECCION: FAQ_MULTAS]\n- ¿Cuánto pago si devuelvo tarde un libro? S/ 1.50 por cada día calendario de retraso y por cada libro, además de un día de suspensión del préstamo a domicilio por cada día de retraso.\n- ¿Dónde pago la multa? En Caja de la Universidad; luego se presenta el comprobante en el mostrador de préstamo."
+      "seccion": "FAQ_PRESTAMOS",
+      "texto": "[SECCION: FAQ_PRESTAMOS]\n- ¿Cómo encuentro un artículo de revista? En el catálogo AbsysNet, opción analítica (título de la revista, autor, número y año); las revistas están en la Sala de Hemeroteca. También en las bases de datos."
     },
     {
       "fuente": "preguntas_frecuentes_urp.txt",
       "chunk_id": 2,
-      "seccion": "FAQ_HORARIOS_Y_ACCESO",
-      "texto": "[SECCION: FAQ_HORARIOS_Y_ACCESO]\n- ¿La biblioteca abre los domingos? No. La Biblioteca Central atiende de lunes a viernes de 08:00 a.m. a 09:00 p.m. y los sábados de 08:00 a.m. a 05:00 p.m.\n- ¿Pueden ingresar visitantes externos? Solo para consulta en sala, previa identificación con DNI y autorización del Sistema de Bibliotecas URP; no acceden a préstamo a domicilio.\n- ¿Hay acceso a recursos digitales fuera del campus? Sí, el Contenido Digital y las bases de datos suscritas están disponibles con las credenciales institucionales de la URP."
+      "seccion": "FAQ_SUSPENSION",
+      "texto": "[SECCION: FAQ_SUSPENSION]\n- ¿Qué pasa si devuelvo tarde un libro? Se aplican 3 días de suspensión del préstamo a domicilio por cada día de retraso. Si no lo devuelves a tiempo, no podrás matricularte en el siguiente semestre.\n- ¿Hay multa en dinero? La información oficial de la Biblioteca Central no establece multas económicas; la sanción es la suspensión."
     },
     {
       "fuente": "preguntas_frecuentes_urp.txt",
       "chunk_id": 3,
+      "seccion": "FAQ_HORARIOS_Y_ACCESO",
+      "texto": "[SECCION: FAQ_HORARIOS_Y_ACCESO]\n- ¿Cuál es el horario? Usuarios internos: lunes a viernes de 8:00 a.m. a 10:00 p.m. y sábados de 8:00 a.m. a 5:00 p.m. Usuarios externos y egresados: miércoles de 9:00 a.m. a 8:00 p.m. Los domingos no hay atención.\n- ¿La Sala de Ciencias atiende en la tarde? No, el turno tarde está cerrado por falta de personal.\n- ¿Cuál es el horario de la biblioteca de Medicina? De 8:00 a.m. a 9:00 p.m.\n- ¿Pueden ingresar visitantes externos? Sí: personas sin vínculo con la URP, miembros del Consorcio ALTAMIRA y alumnos de otras universidades con carta de presentación (original y copia), los miércoles de 9:00 a.m. a 8:00 p.m.\n- ¿Puedo consultar el catálogo fuera del campus? Sí, el catálogo AbsysNet está en línea: https://biblioteca.urp.edu.pe/abnopac/\n- ¿Cómo accedo a las bases de datos? Desde la intranet de la URP, opción \"Bases de Datos Académicos\"."
+    },
+    {
+      "fuente": "preguntas_frecuentes_urp.txt",
+      "chunk_id": 4,
+      "seccion": "FAQ_HORARIOS_Y_ACCESO",
+      "texto": "[SECCION: FAQ_HORARIOS_Y_ACCESO]\n- ¿Hay salas para grupos de estudio? Hay un espacio de estudio general, sin cubículos."
+    },
+    {
+      "fuente": "preguntas_frecuentes_urp.txt",
+      "chunk_id": 5,
       "seccion": "FAQ_CONTACTO",
-      "texto": "[SECCION: FAQ_CONTACTO]\n- ¿Cómo contacto a la biblioteca? Por la central telefónica institucional 7080000 o el correo atencion@urp.edu.pe. La sede principal está en Av. Benavides 5440, Santiago de Surco, Lima."
+      "texto": "[SECCION: FAQ_CONTACTO]\n- ¿Cómo contacto a la biblioteca? Central telefónica (01) 708-0000 (Dirección anexo 4226; Humanidades, Hemeroteca y Referencia 4167; Tecnología y Tesis 4236; Ciencias 4294) o el correo biblioteca@urp.edu.pe. Está en el pabellón A, Av. Benavides 5440, Santiago de Surco, Lima."
     },
     {
       "fuente": "reglamento_y_horarios_urp.txt",
       "chunk_id": 0,
       "seccion": "UBICACION_Y_CONTACTO_URP",
-      "texto": "[SECCION: UBICACION_Y_CONTACTO_URP]\nLa Biblioteca Central de la Universidad Ricardo Palma (URP) forma parte del Sistema de Bibliotecas URP y depende del Vicerrectorado Académico.\nSede principal: Av. Benavides 5440, Santiago de Surco, Lima - Perú.\nCentral telefónica institucional: 7080000.\nCorreo de atención institucional: atencion@urp.edu.pe."
+      "texto": "[SECCION: UBICACION_Y_CONTACTO_URP]\nLa Biblioteca Central de la Universidad Ricardo Palma (URP) está localizada en el primer pabellón \"A\" de la Universidad y comprende los tres primeros pisos. Depende del Vicerrectorado Académico.\nDirección: Av. Benavides 5440, Urb. Las Gardenias, Santiago de Surco, Lima - Perú.\nCentral telefónica: (01) 708-0000. Anexos: Dirección y Asistente 4226; Secretaría 4177; Humanidades, Hemeroteca y Referencia 4167; Tecnología y Tesis 4236; Ciencias 4294; Procesos Técnicos 4249.\nCorreo de la biblioteca: biblioteca@urp.edu.pe. Biblioteca de Medicina: biblioteca.famurp@urp.edu.pe.\nFuente: página oficial de la Biblioteca Central, https://www.urp.edu.pe/oficinas/biblioteca-central/"
     },
     {
       "fuente": "reglamento_y_horarios_urp.txt",
       "chunk_id": 1,
       "seccion": "HORARIOS_DE_ATENCION",
-      "texto": "[SECCION: HORARIOS_DE_ATENCION]\n- Biblioteca Central (Sala General y Lectura): Lunes a viernes de 08:00 a.m. a 09:00 p.m.; sábados de 08:00 a.m. a 05:00 p.m.\n- Hemeroteca y Colecciones Especiales / Libros Exclusivos URP: Lunes a viernes de 08:30 a.m. a 06:00 p.m. (atención previa validación de carné universitario o DNI).\n- Sala de Tesis y Repositorio Institucional: Lunes a viernes de 08:30 a.m. a 07:00 p.m.\n- Feriados y periodos vacacionales académicos: sujetos a comunicados oficiales del Sistema de Bibliotecas URP."
+      "texto": "[SECCION: HORARIOS_DE_ATENCION]\n- Horario de atención a usuarios internos: lunes a viernes de 08:00 a.m. a 10:00 p.m.\n- Sábados de 08:00 a.m. a 5:00 p.m. en la Biblioteca Central (Área de Humanidades, Tecnología y Ciencias) y en las bibliotecas de Arquitectura, Ciencias Biológicas, Derecho y Humanidades y Lenguas Modernas.\n- Horario de atención a usuarios externos y egresados URP: miércoles de 09:00 a.m. a 08:00 p.m.\n- Sala de Ciencias: el turno tarde está cerrado por falta de personal; solo atiende en el turno mañana.\n- Biblioteca de Medicina: abierta de 8:00 a.m. a 9:00 p.m.\n- Los domingos no hay atención."
     },
     {
       "fuente": "reglamento_y_horarios_urp.txt",
       "chunk_id": 2,
-      "seccion": "REGLAMENTO_DE_PRESTAMO",
-      "texto": "[SECCION: REGLAMENTO_DE_PRESTAMO]\n- Usuarios habilitados: Estudiantes de pregrado, posgrado, docentes e investigadores con matrícula o vínculo vigente en la URP.\n- Préstamo a domicilio (Colección General):\n  * Estudiantes de pregrado: hasta 3 libros simultáneos por un plazo de 7 días calendario, renovables por 7 días adicionales si no existe reserva previa.\n  * Estudiantes de posgrado y docentes: hasta 5 libros simultáneos por un plazo de 14 días calendario.\n- Lectura en sala: Disponible para libros de alta demanda, obras de referencia, hemeroteca, tesis físicas y libros exclusivos URP. Estos materiales no salen fuera del recinto de biblioteca.\n- Reservas en línea: Se gestionan mediante el catálogo OPAC (Acceso Identificado) o solicitando confirmación de disponibilidad cuando todos los ejemplares están prestados."
+      "seccion": "SALAS_Y_DISTRIBUCION_POR_PISO",
+      "texto": "[SECCION: SALAS_Y_DISTRIBUCION_POR_PISO]\n- 1er piso: Sala de Humanidades (Derecho y Ciencia Política, Psicología, Traducción e Interpretación, Educación, Turismo; libros de lingüística, lengua y literatura, lógica, sociología, didáctica, psicología, historia, educación, derecho y filosofía). Sala de Hemeroteca (revistas nacionales y extranjeras de todas las áreas, periódicos nacionales actuales, módulos individuales de lectura). Sala de Referencia (diccionarios, enciclopedias, tablas, índices, bibliografías especializadas, anuarios, mapas, atlas, CDs, censos y estadísticas; lectura interna). Colección especial Rada Jordán y Miró Quesada. Anexo 4167."
     },
     {
       "fuente": "reglamento_y_horarios_urp.txt",
       "chunk_id": 3,
+      "seccion": "SALAS_Y_DISTRIBUCION_POR_PISO",
+      "texto": "[SECCION: SALAS_Y_DISTRIBUCION_POR_PISO]\n- 2do piso: Dirección de la Biblioteca Central. Sala de Tecnología (estantería abierta; libros de ingeniería informática, mecatrónica, electrónica, industrial, civil, computación y diseño de sistemas). Sala de Tesis (tesis de pregrado y posgrado y trabajos de grado en forma física). Área de Capacitaciones. Área de Procesos Técnicos (no es de atención al público). Anexo 4236.\n- 3er piso: Sala de Ciencias (estantería cerrada con sala de lectura y módulos de lectura individualizada; Matemática, Física, Química, Biología y otros; módulos de búsqueda de información con nuevos equipos de cómputo). Anexo 4294.\n- No hay cubículos para grupos de estudio; hay un espacio de estudio general."
+    },
+    {
+      "fuente": "reglamento_y_horarios_urp.txt",
+      "chunk_id": 4,
+      "seccion": "USUARIOS_Y_REQUISITOS",
+      "texto": "[SECCION: USUARIOS_Y_REQUISITOS]\n- Usuarios internos: alumnos matriculados de la URP; personal docente y administrativo; egresados y tesistas; investigadores de la URP.\n- Usuarios externos: personas sin vínculo con la Universidad; miembros del Consorcio ALTAMIRA; alumnos de otras universidades debidamente acreditados, con carta de presentación de su universidad de origen indicando el motivo (original y copia).\n- Para consultar los recursos de información se requiere carné de la URP, o en su defecto carné universitario o DNI. El documento es personal: no se puede pedir un préstamo con el carné o DNI de otra persona.\n- La Dirección de la Biblioteca Central es la única instancia facultada para autorizar el registro de usuarios, en coordinación con la Oficina de Admisión, la Oficina de Registros y Matrícula (OCRM) y la Oficina de Informática y Cómputo (OFICIC)."
+    },
+    {
+      "fuente": "reglamento_y_horarios_urp.txt",
+      "chunk_id": 5,
       "seccion": "REGLAMENTO_DE_PRESTAMO",
-      "texto": "[SECCION: REGLAMENTO_DE_PRESTAMO]\n- Sanciones por retraso: El incumplimiento en la fecha de devolución genera suspensión temporal del servicio de préstamo a domicilio proporcional a los días de atraso."
+      "texto": "[SECCION: REGLAMENTO_DE_PRESTAMO]\n- Servicio de préstamo a domicilio: de 01 a 02 libros por día y 1 renovación.\n- Plazo: el máximo es 3 días; el préstamo puede renovarse siempre y cuando haya ejemplares disponibles. La renovación no debe exceder la fecha de devolución (consultar el plazo en la biblioteca de su facultad).\n- Las obras literarias (novelas, cuentos, poesía, etc.) se prestan por 7 días, que pueden extenderse en casos excepcionales.\n- Las revistas, obras de referencia, videos y tesis se consultan solo en sala.\n- Los préstamos son personales e intransferibles. La atención es con el carné interno, carné universitario o DNI."
+    },
+    {
+      "fuente": "reglamento_y_horarios_urp.txt",
+      "chunk_id": 6,
+      "seccion": "REGLAMENTO_DE_PRESTAMO",
+      "texto": "[SECCION: REGLAMENTO_DE_PRESTAMO]\n- Procedimiento (Reglamento Interno de Biblioteca): 1) buscar el material en el catálogo AbsysNet por autor, título o materia y anotar su número de clasificación; 2) llenar la papeleta de pedido con los datos completos; 3) solicitar el libro adjuntando el carné único de alumno, DNI o carné universitario; 4) firmar la tarjeta del libro anotando la fecha de devolución; 5) verificar el estado del material al recibirlo e informar si está deteriorado.\n- Retraso: 3 días de suspensión por cada día de retraso. Quien no devuelva el libro a tiempo no podrá matricularse en el siguiente semestre."
     },
     {
       "fuente": "repositorio_institucional_urp.txt",
       "chunk_id": 0,
       "seccion": "REPOSITORIO_INSTITUCIONAL_URP",
-      "texto": "[SECCION: REPOSITORIO_INSTITUCIONAL_URP]\n- El Repositorio Institucional URP difunde en formato digital las tesis, trabajos de suficiencia profesional y trabajos de investigación sustentados en la Universidad Ricardo Palma.\n- Las versiones digitales con acceso abierto pueden consultarse y descargarse en línea las 24 horas; las de acceso restringido solo muestran los datos bibliográficos y el resumen.\n- El repositorio comparte sus registros con el Repositorio Nacional Digital ALICIA del CONCYTEC y con el Registro Nacional de Trabajos de Investigación (RENATI) de la SUNEDU.\n- La atención presencial del repositorio se brinda en la Sala de Tesis y Repositorio Institucional, de lunes a viernes de 08:30 a.m. a 07:00 p.m."
+      "texto": "[SECCION: REPOSITORIO_INSTITUCIONAL_URP]\n- El Repositorio Institucional URP está en línea en https://repositorio.urp.edu.pe\n- Tesis digitales de Medicina: en cibertesisURP se puede acceder a todas las tesis de la Facultad de Medicina en formato digital.\n- Las tesis físicas de pregrado y posgrado y los trabajos de grado (cursos de titulación) se encuentran en la Sala de Tesis, 2do piso de la Biblioteca Central (anexo 4236), y se consultan solo en sala."
     },
     {
       "fuente": "repositorio_institucional_urp.txt",
       "chunk_id": 1,
-      "seccion": "DEPOSITO_DE_TESIS",
-      "texto": "[SECCION: DEPOSITO_DE_TESIS]\n- Para depositar su tesis, el egresado entrega en la Sala de Tesis: el archivo final en PDF, el formulario de autorización de publicación firmado y la constancia de originalidad (reporte de similitud) emitida por su facultad.\n- En el formulario, el autor elige acceso abierto o acceso restringido (embargo temporal) por motivos de patentes, confidencialidad o publicación futura.\n- Tras la verificación, la Biblioteca emite la constancia de depósito, requisito para continuar el trámite de grado o título."
+      "seccion": "TESIS_DIGITALES_EXTERNAS",
+      "texto": "[SECCION: TESIS_DIGITALES_EXTERNAS]\n- La Biblioteca Central recomienda estos portales de tesis digitales: la Biblioteca Digital en Red de Tesis y Disertaciones (NDLTD), la Red de Repositorios Latinoamericanos, el Repositorio Nacional de Acceso Libre a la Información Científica para la Innovación (ALICIA), y portales de tesis digitales de Canadá, Sudáfrica, España, Brasil y Australia."
     },
     {
       "fuente": "repositorio_institucional_urp.txt",
       "chunk_id": 2,
-      "seccion": "CITAS_Y_DERECHOS_DE_AUTOR",
-      "texto": "[SECCION: CITAS_Y_DERECHOS_DE_AUTOR]\n- Toda cita de una tesis URP debe incluir autor, título, año, universidad y enlace del repositorio, según la norma de citación exigida por cada facultad (APA, IEEE o Vancouver).\n- La reproducción total de tesis físicas está prohibida sin autorización expresa del autor; en la versión digital rige la licencia elegida por el autor."
+      "seccion": "CITAS_Y_REDACCION_CIENTIFICA",
+      "texto": "[SECCION: CITAS_Y_REDACCION_CIENTIFICA]\n- Entre sus enlaces de interés la biblioteca ofrece guías sobre el estilo Vancouver y el uso de Zotero, cómo escribir un artículo científico y una Guía Virtual de Recursos Académicos y Bases de Datos."
     },
     {
       "fuente": "servicios_y_catalogo_urp.txt",
       "chunk_id": 0,
-      "seccion": "SERVICIOS_DEL_CATALOGO_OPAC_URP",
-      "texto": "[SECCION: SERVICIOS_DEL_CATALOGO_OPAC_URP]\nEl Sistema de Bibliotecas de la Universidad Ricardo Palma ofrece acceso en línea a través de su catálogo OPAC (AbsysNET) con las siguientes modalidades de consulta:\n1. Búsqueda General: Localización rápida por título, autor, materia o palabra clave.\n2. Búsqueda Avanzada: Filtrado combinado por tipo de material, idioma, año de publicación, biblioteca o colección.\n3. Novedades: Listado de adquisiciones bibliográficas recientes incorporadas al fondo documental.\n4. Hemeroteca: Consulta de publicaciones periódicas, revistas académicas y boletines especializados.\n5. Contenido Digital: Acceso a recursos electrónicos, libros digitales y bases de datos suscritas.\n6. Recomendaciones Bibliográficas y Tendencias: Guías temáticas sugeridas por facultad y temas más consultados por la comunidad universitaria."
+      "seccion": "SERVICIOS_BIBLIOTECOLOGICOS",
+      "texto": "[SECCION: SERVICIOS_BIBLIOTECOLOGICOS]\nLa Biblioteca Central ofrece: orientación al usuario; orientación en la búsqueda de información; búsqueda en el catálogo en línea AbsysNet; lectura en sala; préstamo a domicilio; consultas telefónicas y por e-mail; bibliotecólogo en línea; acceso a bases de datos académicas en línea; charlas informativas; charlas personalizadas y grupales sobre el uso de las bases de datos; préstamo interbibliotecario; atención a usuarios externos (visitantes); estantería abierta (Biblioteca Central); alerta bibliográfica (aviso de libros nuevos); colección de revistas digitales y libros organizados por ciclo educativo. También organiza seminarios internacionales de bibliotecología, cultura, educación, ciencia y literatura."
     },
     {
       "fuente": "servicios_y_catalogo_urp.txt",
       "chunk_id": 1,
-      "seccion": "AREAS_TEMATICAS_DESTACADAS_URP",
-      "texto": "[SECCION: AREAS_TEMATICAS_DESTACADAS_URP]\nEntre las colecciones y líneas temáticas con mayor demanda en el catálogo URP se encuentran:\n- Facultad de Ingeniería: Ingeniería Informática, Ingeniería Industrial, Ingeniería Civil, Ingeniería Electrónica, Ingeniería Mecatrónica, telecomunicaciones, física y química.\n- Facultad de Arquitectura y Urbanismo: Arquitectura, proyecto arquitectónico, urbanismo y construcción.\n- Facultad de Ciencias Económicas y Empresariales: Administración, administración de proyectos, contabilidad, economía, marketing y turismo.\n- Facultad de Derecho y Ciencia Política: Derecho constitucional, civil, penal y gestión pública.\n- Facultad de Psicología y Ciencias Biológicas: Psicología clínica/educativa, biología y medicina veterinaria."
+      "seccion": "CATALOGO_ABSYSNET",
+      "texto": "[SECCION: CATALOGO_ABSYSNET]\n- El catálogo en línea AbsysNet (Opac 2.2) es el catálogo automatizado de la Biblioteca Central y de las Bibliotecas de Facultad de la URP: https://biblioteca.urp.edu.pe/abnopac/\n- Contiene libros, revistas, audiovisuales y documentos electrónicos. Permite consultar los fondos, solicitar préstamos o reservas, hacer sugerencias y consultar el estado de tus préstamos. Se puede usar fuera del campus.\n- La colección supera los 101,524 ejemplares entre libros, diccionarios, tesis, revistas y material audiovisual; además mapas, obras literarias, tesinas y monografías de cursos de titulación."
     },
     {
       "fuente": "servicios_y_catalogo_urp.txt",
       "chunk_id": 2,
-      "seccion": "AREAS_TEMATICAS_DESTACADAS_URP",
-      "texto": "[SECCION: AREAS_TEMATICAS_DESTACADAS_URP]\n- Facultad de Humanidades y Lenguas Modernas: Traducción e interpretación, inglés, lengua francesa, filosofía y literatura (cuentos, novelas, poesías y teatro peruano)."
+      "seccion": "BASES_DE_DATOS_ACADEMICAS",
+      "texto": "[SECCION: BASES_DE_DATOS_ACADEMICAS]\nSe accede desde la intranet de la URP (opción \"Bases de Datos Académicos\"):\n- ACM (ingeniería), EBRARY (multidisciplinaria), EBSCO (multidisciplinaria, inglés y español), E-LIBRO (textos completos en español), ELIBRARY OMT (turismo y hotelería), HINARI (ciencias de la salud), National Geographic, Océano Digital, ProQuest, ScienceDirect-CONCYTEC, EOL, JoVE (videos de ciencia, medicina, ingeniería y psicología), vLex (información jurídica), JSTOR, APA PsycNet (psicología), Springer Journals, Enciclopedia Británica, Taylor and Francis, Access Medicine, Eureka-Médica Panamericana, Wolters Kluwer, ClinicalKey, Scopus-CONCYTEC y Bibliotechnia.\n- Biblioteca de Medicina (FMH), además: BMJ Best Practice, research4life, SpringerLink, The New England Journal of Medicine, Digitalia Publishing y Sage Knowledge."
+    },
+    {
+      "fuente": "servicios_y_catalogo_urp.txt",
+      "chunk_id": 3,
+      "seccion": "BIBLIOTECAS_DE_FACULTAD",
+      "texto": "[SECCION: BIBLIOTECAS_DE_FACULTAD]\nCada facultad cuenta con una biblioteca especializada: Arquitectura y Urbanismo (pabellón C, 1er piso); Humanidades y Lenguas Modernas (pabellón E, 1er piso); Ciencias Económicas y Empresariales (pabellón D, 1er piso); Medicina Humana (pabellón I, 4to piso); Psicología (pabellón E, 3er piso); Derecho y Ciencia Política (pabellón A, 3er piso); Ciencias Biológicas (pabellón F, 4to piso); Biblioteca del Instituto Confucio (aulario, pabellón B); Biblioteca del Centro Pre-universitario (Av. Armendáriz 349, Miraflores)."
     },
     {
       "fuente": "tesis_y_libros_exclusivos_urp.txt",
       "chunk_id": 0,
       "seccion": "NORMATIVA_DE_TESIS_URP",
-      "texto": "[SECCION: NORMATIVA_DE_TESIS_URP]\n- Las tesis sustentadas en la Universidad Ricardo Palma se encuentran resguardadas en la Sala de Tesis y en el Repositorio Institucional URP (acceso abierto o restringido según autorización del autor y normas de propiedad intelectual).\n- Condiciones de consulta:\n  * Las tesis físicas son de consulta estrictamente en sala; no están sujetas a préstamo a domicilio.\n  * El estudiante debe presentar su carné universitario vigente y registrar el código topográfico de la tesis.\n  * Está prohibida la reproducción total de tesis físicas sin autorización expresa; solo se permite la toma de notas y citas académicas respetando derechos de autor."
+      "texto": "[SECCION: NORMATIVA_DE_TESIS_URP]\n- Las tesis de pregrado y posgrado y los trabajos de grado en forma física están en la Sala de Tesis (2do piso de la Biblioteca Central, anexo 4236).\n- Las tesis se consultan solo en sala; no se prestan a domicilio.\n- No está permitido fotocopiar ninguna tesis.\n- Para consultarlas se requiere carné de la URP, carné universitario o DNI."
     },
     {
       "fuente": "tesis_y_libros_exclusivos_urp.txt",
       "chunk_id": 1,
-      "seccion": "LIBROS_EXCLUSIVOS_Y_FONDO_EDITORIAL_URP",
-      "texto": "[SECCION: LIBROS_EXCLUSIVOS_Y_FONDO_EDITORIAL_URP]\n- Se consideran libros exclusivos URP a las ediciones especiales, patrimonio bibliográfico histórico, colecciones reservadas de autores peruanos y publicaciones institucionales del Fondo Editorial de la Universidad Ricardo Palma.\n- Régimen de acceso: Consulta controlada en sala especializada, previa reserva o verificación de disponibilidad en el catálogo interno.\n- Ejemplos de fondos exclusivos y especializados URP:\n  * Colección Institucional Ricardo Palma: Estudios críticos, ediciones conmemorativas de Tradiciones Peruanas y archivo histórico del Instituto Ricardo Palma.\n  * Fondo Editorial URP - Ingeniería e Investigación: Publicaciones técnicas sobre inteligencia artificial, gestión sostenible, urbanismo en Lima y patrimonio cultural peruano."
+      "seccion": "COLECCIONES_ESPECIALES_Y_LIBROS_EXCLUSIVOS",
+      "texto": "[SECCION: COLECCIONES_ESPECIALES_Y_LIBROS_EXCLUSIVOS]\n- Colección Rada Jordán y Miró Quesada: 1er piso de la Biblioteca Central. Donada por el Dr. Francisco Miró Quesada Cantuarias y el Dr. Eduardo Rada Jordán; libros de derecho, literatura, filosofía, física, arte e historia. Es de lectura interna (solo en sala).\n- Colección Ugarte Chamorro e Instituto Lingüístico de Verano (anexo 4249).\n- Las revistas, obras de referencia, videos y tesis también son solo de consulta en sala.\n- Los libros de estas colecciones especiales son los \"libros exclusivos\" de la URP: aparecen en el catálogo con su sala (Rada Jordán, Miró Quesada o Ugarte Chamorro, 1er piso) y se leen solo en sala, no se prestan a domicilio."
     }
   ]
 }

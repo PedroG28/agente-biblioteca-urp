@@ -3,7 +3,6 @@
 Guarda cada conversación (sesión) y sus mensajes, incluidas las tools usadas, las
 fuentes, el tiempo de respuesta y el estado de cada turno. Sirve para:
   - recuperar la memoria del agente aunque se reinicie el servidor,
-  - mostrar el historial de chats (web y Telegram),
   - calcular métricas de uso del agente.
 """
 import json
@@ -92,17 +91,6 @@ def historial_gemini(session_id: str, ruta=None) -> list[dict]:
                           {"role": "model", "parts": [{"text": m["texto"]}]}]
             pregunta = None
     return historial
-
-
-def sesiones(cliente: str, limite: int = 30, ruta=None) -> list[dict]:
-    """Conversaciones de un cliente, de la más reciente a la más antigua."""
-    with closing(_conectar(ruta)) as conn:
-        filas = conn.execute(
-            "SELECT s.id, s.canal, s.titulo, s.creada, s.actualizada, COUNT(m.id) / 2 AS turnos "
-            "FROM sesiones s LEFT JOIN mensajes m ON m.session_id = s.id "
-            "WHERE s.cliente = ? GROUP BY s.id ORDER BY s.actualizada DESC LIMIT ?",
-            (cliente, limite)).fetchall()
-    return [dict(f) for f in filas]
 
 
 def borrar_sesion(session_id: str, ruta=None) -> None:

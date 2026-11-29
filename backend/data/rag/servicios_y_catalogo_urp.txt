@@ -1,17 +1,15 @@
-[SECCION: SERVICIOS_DEL_CATALOGO_OPAC_URP]
-El Sistema de Bibliotecas de la Universidad Ricardo Palma ofrece acceso en línea a través de su catálogo OPAC (AbsysNET) con las siguientes modalidades de consulta:
-1. Búsqueda General: Localización rápida por título, autor, materia o palabra clave.
-2. Búsqueda Avanzada: Filtrado combinado por tipo de material, idioma, año de publicación, biblioteca o colección.
-3. Novedades: Listado de adquisiciones bibliográficas recientes incorporadas al fondo documental.
-4. Hemeroteca: Consulta de publicaciones periódicas, revistas académicas y boletines especializados.
-5. Contenido Digital: Acceso a recursos electrónicos, libros digitales y bases de datos suscritas.
-6. Recomendaciones Bibliográficas y Tendencias: Guías temáticas sugeridas por facultad y temas más consultados por la comunidad universitaria.
+[SECCION: SERVICIOS_BIBLIOTECOLOGICOS]
+La Biblioteca Central ofrece: orientación al usuario; orientación en la búsqueda de información; búsqueda en el catálogo en línea AbsysNet; lectura en sala; préstamo a domicilio; consultas telefónicas y por e-mail; bibliotecólogo en línea; acceso a bases de datos académicas en línea; charlas informativas; charlas personalizadas y grupales sobre el uso de las bases de datos; préstamo interbibliotecario; atención a usuarios externos (visitantes); estantería abierta (Biblioteca Central); alerta bibliográfica (aviso de libros nuevos); colección de revistas digitales y libros organizados por ciclo educativo. También organiza seminarios internacionales de bibliotecología, cultura, educación, ciencia y literatura.
 
-[SECCION: AREAS_TEMATICAS_DESTACADAS_URP]
-Entre las colecciones y líneas temáticas con mayor demanda en el catálogo URP se encuentran:
-- Facultad de Ingeniería: Ingeniería Informática, Ingeniería Industrial, Ingeniería Civil, Ingeniería Electrónica, Ingeniería Mecatrónica, telecomunicaciones, física y química.
-- Facultad de Arquitectura y Urbanismo: Arquitectura, proyecto arquitectónico, urbanismo y construcción.
-- Facultad de Ciencias Económicas y Empresariales: Administración, administración de proyectos, contabilidad, economía, marketing y turismo.
-- Facultad de Derecho y Ciencia Política: Derecho constitucional, civil, penal y gestión pública.
-- Facultad de Psicología y Ciencias Biológicas: Psicología clínica/educativa, biología y medicina veterinaria.
-- Facultad de Humanidades y Lenguas Modernas: Traducción e interpretación, inglés, lengua francesa, filosofía y literatura (cuentos, novelas, poesías y teatro peruano).
+[SECCION: CATALOGO_ABSYSNET]
+- El catálogo en línea AbsysNet (Opac 2.2) es el catálogo automatizado de la Biblioteca Central y de las Bibliotecas de Facultad de la URP: https://biblioteca.urp.edu.pe/abnopac/
+- Contiene libros, revistas, audiovisuales y documentos electrónicos. Permite consultar los fondos, solicitar préstamos o reservas, hacer sugerencias y consultar el estado de tus préstamos. Se puede usar fuera del campus.
+- La colección supera los 101,524 ejemplares entre libros, diccionarios, tesis, revistas y material audiovisual; además mapas, obras literarias, tesinas y monografías de cursos de titulación.
+
+[SECCION: BASES_DE_DATOS_ACADEMICAS]
+Se accede desde la intranet de la URP (opción "Bases de Datos Académicos"):
+- ACM (ingeniería), EBRARY (multidisciplinaria), EBSCO (multidisciplinaria, inglés y español), E-LIBRO (textos completos en español), ELIBRARY OMT (turismo y hotelería), HINARI (ciencias de la salud), National Geographic, Océano Digital, ProQuest, ScienceDirect-CONCYTEC, EOL, JoVE (videos de ciencia, medicina, ingeniería y psicología), vLex (información jurídica), JSTOR, APA PsycNet (psicología), Springer Journals, Enciclopedia Británica, Taylor and Francis, Access Medicine, Eureka-Médica Panamericana, Wolters Kluwer, ClinicalKey, Scopus-CONCYTEC y Bibliotechnia.
+- Biblioteca de Medicina (FMH), además: BMJ Best Practice, research4life, SpringerLink, The New England Journal of Medicine, Digitalia Publishing y Sage Knowledge.
+
+[SECCION: BIBLIOTECAS_DE_FACULTAD]
+Cada facultad cuenta con una biblioteca especializada: Arquitectura y Urbanismo (pabellón C, 1er piso); Humanidades y Lenguas Modernas (pabellón E, 1er piso); Ciencias Económicas y Empresariales (pabellón D, 1er piso); Medicina Humana (pabellón I, 4to piso); Psicología (pabellón E, 3er piso); Derecho y Ciencia Política (pabellón A, 3er piso); Ciencias Biológicas (pabellón F, 4to piso); Biblioteca del Instituto Confucio (aulario, pabellón B); Biblioteca del Centro Pre-universitario (Av. Armendáriz 349, Miraflores).
