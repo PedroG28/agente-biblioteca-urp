@@ -321,7 +321,7 @@ def ver_horarios_reserva(tipo: str, recurso: str = "", fecha: str = "") -> dict:
     """
     r = _resolver_recurso(tipo, recurso)
     if "recurso" not in r:
-        return {"hoy": reservas.ahora_lima().date().isoformat(), **r}
+        return {"fecha_actual_de_referencia": reservas.ahora_lima().date().isoformat(), **r}
     ahora = reservas.ahora_lima()
     try:
         desde, dias = (date.fromisoformat(fecha), 1) if fecha else (ahora.date(), 4)
@@ -329,12 +329,14 @@ def ver_horarios_reserva(tipo: str, recurso: str = "", fecha: str = "") -> dict:
         return {"error": "fecha debe tener el formato AAAA-MM-DD."}
     libres = reservas.horarios_libres(tipo, r["recurso"], desde, dias, r["stock"], ahora)
     return {
-        "hoy": f"{ahora.date().isoformat()} ({reservas.DIAS[ahora.weekday()]}), hora actual {ahora:%H:%M}",
+        # Solo como referencia para entender "mañana" o "el lunes"; no indica que hoy haya horarios.
+        "fecha_actual_de_referencia": f"{ahora.date().isoformat()} ({reservas.DIAS[ahora.weekday()]}), hora actual {ahora:%H:%M}",
         "tipo": tipo, "recurso": r["recurso"], "nombre": r["nombre"],
         "nota": ("El ejemplar se aparta para recogerlo en la hora elegida; los libros solo de sala se leen en sala."
                  if tipo == "libro" else "Cada bloque dura 1 hora."),
         "como_leer": ("'libre' trae los rangos con cupo (ej. 'de 08:00 a 22:00' = se puede empezar a cualquier hora "
-                      "desde las 08:00 hasta las 21:00). Al usuario dile los rangos; para reservar usa una de 'horas_de_inicio'."),
+                      "desde las 08:00 hasta las 21:00). Al usuario dile los rangos; para reservar usa una de 'horas_de_inicio'. "
+                      "Ofrece SOLO los días que aparecen en 'horarios_libres': si un día no está (por ejemplo hoy), no tiene horarios."),
         "horarios_libres": libres or "No hay horarios libres en esas fechas.",
     }
 
