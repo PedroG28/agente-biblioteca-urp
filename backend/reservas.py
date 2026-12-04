@@ -16,9 +16,9 @@ import sqlite3
 from contextlib import closing
 from datetime import date, datetime, timedelta, timezone
 
-from config import DATA_DIR
+from config import DB_DIR
 
-RESERVAS_DB_PATH = DATA_DIR / "reservas.db"
+RESERVAS_DB_PATH = DB_DIR / "reservas.db"
 LIMA = timezone(timedelta(hours=-5))  # Perú no usa horario de verano
 
 # Horario oficial por día de la semana (0 = lunes): (hora de apertura, hora de cierre).

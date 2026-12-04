@@ -23,7 +23,10 @@ RAG_DIR = DATA_DIR / "rag"
 DB_PATH = DATA_DIR / "catalogo_urp.db"
 INDEX_PATH = DATA_DIR / "faiss_urp.index"
 META_PATH = DATA_DIR / "faiss_meta.json"
-CHATS_DB_PATH = DATA_DIR / "conversaciones.db"  # memoria persistente (se crea sola)
+# Bases que el backend escribe: en producción DB_DIR apunta al volumen persistente.
+DB_DIR = Path(os.getenv("DB_DIR") or DATA_DIR)
+DB_DIR.mkdir(parents=True, exist_ok=True)
+CHATS_DB_PATH = DB_DIR / "conversaciones.db"  # memoria persistente (se crea sola)
 
 TELEGRAM_BOT_TOKEN = os.getenv("TELEGRAM_BOT_TOKEN", "")
 
