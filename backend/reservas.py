@@ -136,6 +136,8 @@ def rangos(horas: list[int]) -> list[str]:
 PIE_CORREO = ("Biblioteca Central · Universidad Ricardo Palma\n"
               "Pabellón A · Av. Benavides 5440, Santiago de Surco · (01) 708-0000 · biblioteca@urp.edu.pe\n"
               "Proyecto académico (curso Redes Neuronales Artificiales, URP): no es un canal oficial de la universidad.")
+# Los correos necesitan la imagen en una URL pública: se sirve desde frontend/public en Vercel.
+LOGO_CORREO = "https://agente-biblioteca-urp.vercel.app/urp-logo-blanco.png"
 
 
 def correo_reserva(r: dict) -> tuple[str, str, str]:
@@ -170,7 +172,9 @@ def correo_reserva(r: dict) -> tuple[str, str, str]:
     cuerpo_html = f"""<!doctype html><html><body style="margin:0;background:#f2f5f3;font-family:Arial,Helvetica,sans-serif">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f2f5f3;padding:24px 0"><tr><td align="center">
 <table role="presentation" width="560" cellpadding="0" cellspacing="0" style="max-width:560px;width:100%;background:#ffffff;border-radius:10px;overflow:hidden">
-<tr><td style="background:#0b6b3a;padding:20px 28px;color:#ffffff;font-size:18px;font-weight:700">Palma · Biblioteca Central URP</td></tr>
+<tr><td style="background:#0b6b3a;padding:20px 28px;color:#ffffff">
+<img src="{LOGO_CORREO}" width="150" height="49" alt="Universidad Ricardo Palma" style="display:block;border:0;margin:0 0 10px">
+<span style="font-size:16px;font-weight:700">Palma · Biblioteca Central</span></td></tr>
 <tr><td style="padding:28px">
 <p style="margin:0 0 6px;font-size:22px;font-weight:700;color:#1f2a24">{e(titulo)}</p>
 <p style="margin:0 0 20px;font-size:15px;line-height:1.5;color:#3d4a43">Hola{e(' ' + r['nombre']) if r.get('nombre') else ''}, {e(intro)}</p>
