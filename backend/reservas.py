@@ -11,6 +11,7 @@ atiende en el turno mañana. Las reservas se hacen en bloques de 1 hora.
 El agente crea reservas en estado 'pendiente'; el personal las confirma, marca como atendidas
 o cancela desde el panel administrativo.
 """
+import html
 import re
 import sqlite3
 from contextlib import closing
@@ -132,23 +133,53 @@ def rangos(horas: list[int]) -> list[str]:
     return salida
 
 
-def correo_confirmacion(r: dict) -> tuple[str, str]:
-    """Asunto y cuerpo del correo que recibe el alumno cuando la biblioteca confirma su reserva."""
+PIE_CORREO = ("Biblioteca Central · Universidad Ricardo Palma\n"
+              "Pabellón A · Av. Benavides 5440, Santiago de Surco · (01) 708-0000 · biblioteca@urp.edu.pe\n"
+              "Proyecto académico (curso Redes Neuronales Artificiales, URP): no es un canal oficial de la universidad.")
+
+
+def correo_reserva(r: dict) -> tuple[str, str, str]:
+    """Asunto, texto plano y HTML del correo al alumno: al registrar la reserva ('pendiente', para que
+    verifique día y hora) o cuando la biblioteca la confirma ('confirmada')."""
     dia = date.fromisoformat(r["fecha"])
-    cuando = f"{DIAS[dia.weekday()]} {dia.day:02d}/{dia.month:02d}/{dia.year}, de {r['hora']:02d}:00 a {r['hora'] + 1:02d}:00"
-    if r["tipo"] == "libro":
-        que = f"Tu libro «{r['recurso_nombre']}» (código {r['recurso']}) está apartado. Recógelo en el mostrador de la sala correspondiente"
+    fecha = f"{DIAS[dia.weekday()].capitalize()} {dia.day:02d}/{dia.month:02d}/{dia.year}"
+    bloque = f"{r['hora']:02d}:00 a {r['hora'] + 1:02d}:00"
+    es_libro = r["tipo"] == "libro"
+    material = f"{r['recurso_nombre']} ({r['recurso']})" if es_libro else r["recurso_nombre"]
+    if r.get("estado") == "pendiente":
+        asunto = f"[Biblioteca URP] Reserva {r['codigo']} registrada: verifica tu horario"
+        titulo = "Recibimos tu reserva"
+        intro = ("Revisa que el día y la hora sean correctos. La reserva queda pendiente hasta que el personal "
+                 "de la biblioteca la confirme; te enviaremos otro correo cuando eso pase.")
+        nota = "Si algún dato no es correcto, responde a este correo para anularla."
     else:
-        que = f"Tu lugar en {r['recurso_nombre']} está reservado"
-    asunto = f"[Biblioteca URP] Reserva {r['codigo']} confirmada"
-    cuerpo = (
-        f"Hola,\n\n{que} el {cuando}.\n\n"
-        f"Código de reserva: {r['codigo']}\n"
-        "Presenta tu carné universitario o DNI al llegar. Si no puedes asistir, avísanos para liberar el cupo.\n\n"
-        "Biblioteca Central · Universidad Ricardo Palma\n"
-        "Pabellón A · Av. Benavides 5440, Santiago de Surco · (01) 708-0000 · biblioteca@urp.edu.pe"
-    )
-    return asunto, cuerpo
+        asunto = f"[Biblioteca URP] Reserva {r['codigo']} confirmada"
+        titulo = "Tu reserva está confirmada"
+        intro = ("Tu libro está apartado. Recógelo en el mostrador de la sala correspondiente." if es_libro
+                 else "Tu lugar está reservado.")
+        nota = "Presenta tu carné universitario o DNI al llegar. Si no puedes asistir, avísanos para liberar el cupo."
+    filas = [("Código", r["codigo"]), ("Libro" if es_libro else "Espacio", material),
+             ("Fecha", fecha), ("Hora de entrada", bloque)]
+
+    texto = (f"Hola{' ' + r['nombre'] if r.get('nombre') else ''},\n\n{titulo}. {intro}\n\n"
+             + "".join(f"{k}: {v}\n" for k, v in filas) + f"\n{nota}\n\n{PIE_CORREO}")
+    e = html.escape  # nombre y recurso vienen del usuario/catálogo
+    celdas = "".join(f'<tr><td style="padding:8px 12px;color:#5b6b63;width:130px">{e(k)}</td>'
+                     f'<td style="padding:8px 12px;font-weight:600;color:#1f2a24">{e(v)}</td></tr>' for k, v in filas)
+    pie = "<br>".join(e(l) for l in PIE_CORREO.splitlines())
+    cuerpo_html = f"""<!doctype html><html><body style="margin:0;background:#f2f5f3;font-family:Arial,Helvetica,sans-serif">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f2f5f3;padding:24px 0"><tr><td align="center">
+<table role="presentation" width="560" cellpadding="0" cellspacing="0" style="max-width:560px;width:100%;background:#ffffff;border-radius:10px;overflow:hidden">
+<tr><td style="background:#0b6b3a;padding:20px 28px;color:#ffffff;font-size:18px;font-weight:700">Palma · Biblioteca Central URP</td></tr>
+<tr><td style="padding:28px">
+<p style="margin:0 0 6px;font-size:22px;font-weight:700;color:#1f2a24">{e(titulo)}</p>
+<p style="margin:0 0 20px;font-size:15px;line-height:1.5;color:#3d4a43">Hola{e(' ' + r['nombre']) if r.get('nombre') else ''}, {e(intro)}</p>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f2f5f3;border-radius:8px;font-size:15px">{celdas}</table>
+<p style="margin:20px 0 0;font-size:14px;line-height:1.5;color:#3d4a43">{e(nota)}</p>
+</td></tr>
+<tr><td style="padding:16px 28px;background:#fafbfa;border-top:1px solid #e3e8e5;font-size:12px;line-height:1.5;color:#7a877f">{pie}</td></tr>
+</table></td></tr></table></body></html>"""
+    return asunto, texto, cuerpo_html
 
 
 def _error(conn, tipo: str, recurso: str, fecha: str, hora: int, correo: str, codigo_alumno: str,

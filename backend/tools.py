@@ -9,6 +9,7 @@ import sqlite3
 import unicodedata
 from datetime import date
 from email.message import EmailMessage
+from email.utils import formataddr
 
 import requests
 
@@ -202,16 +203,20 @@ def enviar_correo_biblioteca(
     return enviar_correo(destinatario, asunto, cuerpo)
 
 
-def enviar_correo(destinatario: str, asunto: str, cuerpo: str) -> dict:
-    """Envía un correo por SMTP; sin SMTP_EMAIL/SMTP_PASSWORD en .env lo simula (no lo usa el agente directamente)."""
+def enviar_correo(destinatario: str, asunto: str, cuerpo: str, cuerpo_html: str | None = None) -> dict:
+    """Envía un correo por SMTP (texto plano y, si se da, versión HTML); sin SMTP_EMAIL/SMTP_PASSWORD
+    en .env lo simula (no lo usa el agente directamente)."""
     if not SMTP_EMAIL or not SMTP_PASSWORD:
         return {"estado": "simulado_sin_smtp",
                 "mensaje": "Correo simulado correctamente (no se configuraron SMTP_EMAIL y SMTP_PASSWORD).",
                 "enviado": {"para": destinatario, "asunto": asunto, "cuerpo": cuerpo}}
     try:
         msg = EmailMessage()
-        msg["Subject"], msg["From"], msg["To"] = asunto, SMTP_EMAIL, destinatario
+        msg["Subject"], msg["To"] = asunto, destinatario
+        msg["From"] = formataddr(("Palma · Biblioteca URP", SMTP_EMAIL))
         msg.set_content(cuerpo)
+        if cuerpo_html:
+            msg.add_alternative(cuerpo_html, subtype="html")
         with smtplib.SMTP(SMTP_SERVER, SMTP_PORT, timeout=15) as server:
             server.starttls()
             server.login(SMTP_EMAIL, SMTP_PASSWORD)
@@ -379,9 +384,11 @@ def reservar(tipo: str, recurso: str, fecha: str, hora: str, correo_urp: str, co
     hecha = reservas.crear(**datos)
     if "error" in hecha:
         return {"estado": "error_validacion", "mensaje": hecha["error"]}
+    aviso = enviar_correo(hecha["correo"], *reservas.correo_reserva(hecha))  # para que verifique día y hora
     return {"estado": "reservada_pendiente",
             "mensaje": "Reserva registrada. Queda pendiente de confirmación por el personal de la biblioteca.",
-            "reserva": {k: hecha[k] for k in ("codigo", "recurso_nombre", "fecha", "hora", "correo", "estado")}}
+            "reserva": {k: hecha[k] for k in ("codigo", "recurso_nombre", "fecha", "hora", "correo", "estado")},
+            "correo_verificacion": aviso["estado"]}
 
 
 HERRAMIENTAS = [

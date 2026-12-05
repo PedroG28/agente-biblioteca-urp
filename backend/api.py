@@ -161,7 +161,7 @@ def admin_cambiar_reserva(reserva_id: int, body: CambioEstado):
     r = reservas.cambiar_estado(reserva_id, body.estado)
     # Se avisa al alumno solo al confirmar una reserva pendiente (deshacer "Ya vino" no reenvía el correo).
     if antes["estado"] == "pendiente" and r["estado"] == "confirmada":
-        r["aviso"] = enviar_correo(r["correo"], *reservas.correo_confirmacion(r))
+        r["aviso"] = enviar_correo(r["correo"], *reservas.correo_reserva(r))
     return r
 
 

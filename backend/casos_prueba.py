@@ -194,10 +194,15 @@ def probar_offline() -> None:
           libres[0]["horas_de_inicio"] == ["10:00", "11:00", "12:00", "13:00"] and libres[0]["libre"] == ["de 10:00 a 14:00"], str(libres))
     check("Reservas: rangos legibles terminan en la hora de cierre",
           reservas.rangos(list(range(8, 22))) == ["de 08:00 a 22:00"] and reservas.rangos([8, 9, 15]) == ["de 08:00 a 10:00", "de 15:00 a 16:00"])
-    asunto, cuerpo = reservas.correo_confirmacion({"codigo": "R-00007", "tipo": "espacio", "recurso": "puesto-tesis",
-                                                    "recurso_nombre": "Puesto de consulta · Sala de Tesis (2do piso)", "fecha": "2026-11-30", "hora": 10})
+    r7 = {"codigo": "R-00007", "tipo": "espacio", "recurso": "puesto-tesis", "nombre": "<b>Ana</b>",
+          "recurso_nombre": "Puesto de consulta · Sala de Tesis (2do piso)", "fecha": "2026-11-30", "hora": 10}
+    asunto, cuerpo, cuerpo_html = reservas.correo_reserva({**r7, "estado": "confirmada"})
     check("Reservas: correo de confirmación con código, día y bloque",
-          "R-00007" in asunto and "lunes 30/11/2026, de 10:00 a 11:00" in cuerpo and "Sala de Tesis" in cuerpo, cuerpo[:80])
+          "R-00007" in asunto and "confirmada" in asunto and "Lunes 30/11/2026" in cuerpo and "10:00 a 11:00" in cuerpo
+          and "Sala de Tesis" in cuerpo_html and "<b>Ana</b>" not in cuerpo_html, cuerpo[:80])
+    asunto, cuerpo, _ = reservas.correo_reserva({**r7, "estado": "pendiente"})
+    check("Reservas: correo al registrar pide verificar el horario",
+          "verifica tu horario" in asunto and "pendiente" in cuerpo, asunto)
     base = dict(tipo="espacio", recurso="computadora-ciencias", recurso_nombre="PC", fecha="2026-11-30", hora=10, ahora=lunes, ruta=rr)
     ok1 = reservas.crear(**base, correo="a@urp.edu.pe", codigo_alumno="2020101")
     ok2 = reservas.crear(**base, correo="b@urp.edu.pe", codigo_alumno="2020102")
