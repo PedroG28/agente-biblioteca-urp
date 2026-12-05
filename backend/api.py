@@ -18,7 +18,7 @@ import actualizar_catalogo
 import memoria
 import reservas
 from agente import reiniciar_sesion, responder
-from config import GEMINI_MODEL
+from config import GEMINI_MODEL, SMTP_EMAIL
 from tools import enviar_correo, leer_catalogo
 
 
@@ -163,6 +163,18 @@ def admin_cambiar_reserva(reserva_id: int, body: CambioEstado):
     if antes["estado"] == "pendiente" and r["estado"] == "confirmada":
         r["aviso"] = enviar_correo(r["correo"], *reservas.correo_reserva(r))
     return r
+
+
+@app.post("/admin/correo-prueba", dependencies=[Depends(solo_admin)])
+def admin_correo_prueba():
+    """Envía a la cuenta del proyecto (SMTP_EMAIL) los dos correos de reserva, para comprobar el envío en producción."""
+    if not SMTP_EMAIL:
+        raise HTTPException(503, "Falta SMTP_EMAIL en las variables del backend")
+    ejemplo = {"codigo": "R-PRUEBA", "tipo": "espacio", "recurso": "modulo-hemeroteca", "nombre": "Prueba",
+               "recurso_nombre": reservas.ESPACIOS["modulo-hemeroteca"]["nombre"],
+               "fecha": (reservas.ahora_lima().date() + timedelta(days=1)).isoformat(), "hora": 10}
+    return {e: enviar_correo(SMTP_EMAIL, *reservas.correo_reserva({**ejemplo, "estado": e}))
+            for e in ("pendiente", "confirmada")}
 
 
 # ---------- Catálogo real (AbsysNet) ----------
