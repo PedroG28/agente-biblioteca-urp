@@ -11,6 +11,8 @@ import Reservas from "./Reservas";
 
 type MetricasAdmin = Metricas & { exitosas: number; errores_cuota: number; latencia_promedio_ms: number | null };
 type Vista = "resumen" | "reservas" | "catalogo";
+type Pedir = <T>(ruta: string, init?: RequestInit) => Promise<T | null>;
+type EnvioCorreo = { estado: string; para?: string; detalle?: string };
 
 const VISTAS: { id: Vista; nombre: string; icono: string }[] = [
   { id: "resumen", nombre: "Resumen", icono: "portal" },
@@ -90,7 +92,7 @@ export default function Panel({ token, onSalir }: { token: string; onSalir: () =
             <button onClick={cargar} className="shrink-0 font-medium underline">Reintentar</button>
           </p>
         )}
-        {vista === "resumen" && <Resumen datos={resumen} libros={libros} />}
+        {vista === "resumen" && <Resumen datos={resumen} libros={libros} pedir={pedir} />}
         {vista === "reservas" && <Reservas pedir={pedir} />}
         {vista === "catalogo" && <Catalogo libros={libros} pedir={pedir} onActualizado={cargar} />}
       </main>
@@ -100,7 +102,7 @@ export default function Panel({ token, onSalir }: { token: string; onSalir: () =
 
 /* ---------------- Resumen ---------------- */
 
-function Resumen({ datos, libros }: { datos: { metricas: MetricasAdmin; modelo: string } | null; libros: Libro[] | null }) {
+function Resumen({ datos, libros, pedir }: { datos: { metricas: MetricasAdmin; modelo: string } | null; libros: Libro[] | null; pedir: Pedir }) {
   if (!datos) return <Cargando />;
   const m = datos.metricas;
   const exito = m.consultas ? Math.round((m.exitosas / m.consultas) * 100) : null;
@@ -161,9 +163,47 @@ function Resumen({ datos, libros }: { datos: { metricas: MetricasAdmin; modelo: 
               <span className={agotados ? "font-medium text-[#b4532a]" : "text-tenue"}>{agotados} sin ejemplares disponibles</span>
             </p>
           </Tarjeta>
+          <CorreoPrueba pedir={pedir} />
         </div>
       </div>
     </div>
+  );
+}
+
+/* ---------------- Correo de prueba ---------------- */
+
+/** Envía a la cuenta del proyecto los dos correos de reserva para comprobar que el envío funciona en producción. */
+function CorreoPrueba({ pedir }: { pedir: Pedir }) {
+  const [enviando, setEnviando] = useState(false);
+  const [resultado, setResultado] = useState<{ ok: boolean; texto: string } | null>(null);
+
+  const enviar = async () => {
+    setEnviando(true);
+    setResultado(null);
+    const r = await pedir<Record<string, EnvioCorreo>>("/admin/correo-prueba", { method: "POST" });
+    setEnviando(false);
+    if (!r) return; // el error ya se muestra arriba
+    const envios = Object.values(r);
+    if (envios.every((e) => e.estado === "enviado"))
+      setResultado({ ok: true, texto: `Se enviaron los 2 correos (reserva y confirmación) a ${envios[0].para}.` });
+    else if (envios.some((e) => e.estado === "simulado_sin_smtp"))
+      setResultado({ ok: false, texto: "Correos simulados: faltan las credenciales de Gmail en el backend." });
+    else
+      setResultado({ ok: false, texto: `No se pudo enviar: ${envios.find((e) => e.detalle)?.detalle ?? "error desconocido"}` });
+  };
+
+  return (
+    <Tarjeta titulo="Correo de reservas">
+      <p className="text-sm text-tenue">Envía a la cuenta del proyecto un ejemplo de los dos correos que reciben los alumnos.</p>
+      <button onClick={enviar} disabled={enviando}
+        className="mt-4 flex items-center gap-2 rounded-full border border-borde px-3 py-1.5 text-sm text-tinta transition hover:border-verde disabled:opacity-50">
+        <Icono id="enviar_correo_biblioteca" className="size-4 text-verde" />
+        {enviando ? "Enviando…" : "Enviar correo de prueba"}
+      </button>
+      {resultado && (
+        <p role="status" className={`mt-3 text-sm ${resultado.ok ? "text-verde" : "text-[#b4532a]"}`}>{resultado.texto}</p>
+      )}
+    </Tarjeta>
   );
 }
 
