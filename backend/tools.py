@@ -3,6 +3,7 @@
 Gemini lee el nombre, los type hints y el docstring de cada función para decidir
 cuándo usarla, por eso los docstrings describen claramente su propósito y argumentos.
 """
+import base64
 import re
 import smtplib
 import sqlite3
@@ -15,7 +16,8 @@ import requests
 
 import rag
 import reservas
-from config import DB_PATH, SMTP_EMAIL, SMTP_PASSWORD, SMTP_PORT, SMTP_SERVER
+from config import (DB_PATH, GMAIL_CLIENT_ID, GMAIL_CLIENT_SECRET, GMAIL_REFRESH_TOKEN, SMTP_EMAIL,
+                    SMTP_PASSWORD, SMTP_PORT, SMTP_SERVER)
 
 # Página oficial de la Biblioteca Central: "3 días de suspensión por cada día de retraso", sin multa en dinero.
 # Debe coincidir con data/rag/multas_y_sanciones_urp.txt (casos_prueba.py --offline lo verifica).
@@ -204,9 +206,10 @@ def enviar_correo_biblioteca(
 
 
 def enviar_correo(destinatario: str, asunto: str, cuerpo: str, cuerpo_html: str | None = None) -> dict:
-    """Envía un correo por SMTP (texto plano y, si se da, versión HTML); sin SMTP_EMAIL/SMTP_PASSWORD
-    en .env lo simula (no lo usa el agente directamente)."""
-    if not SMTP_EMAIL or not SMTP_PASSWORD:
+    """Envía un correo (texto plano y, si se da, versión HTML) por la API de Gmail si GMAIL_REFRESH_TOKEN
+    está configurado, o si no por SMTP; sin credenciales lo simula (no lo usa el agente directamente)."""
+    usa_api = bool(SMTP_EMAIL and GMAIL_CLIENT_ID and GMAIL_CLIENT_SECRET and GMAIL_REFRESH_TOKEN)
+    if not usa_api and not (SMTP_EMAIL and SMTP_PASSWORD):
         return {"estado": "simulado_sin_smtp",
                 "mensaje": "Correo simulado correctamente (no se configuraron SMTP_EMAIL y SMTP_PASSWORD).",
                 "enviado": {"para": destinatario, "asunto": asunto, "cuerpo": cuerpo}}
@@ -217,6 +220,9 @@ def enviar_correo(destinatario: str, asunto: str, cuerpo: str, cuerpo_html: str 
         msg.set_content(cuerpo)
         if cuerpo_html:
             msg.add_alternative(cuerpo_html, subtype="html")
+        if usa_api:
+            _enviar_por_api_gmail(msg)
+            return {"estado": "enviado", "para": destinatario, "asunto": asunto}
         with smtplib.SMTP(SMTP_SERVER, SMTP_PORT, timeout=15) as server:
             server.starttls()
             server.login(SMTP_EMAIL, SMTP_PASSWORD)
@@ -224,6 +230,19 @@ def enviar_correo(destinatario: str, asunto: str, cuerpo: str, cuerpo_html: str 
         return {"estado": "enviado", "para": destinatario, "asunto": asunto}
     except Exception as e:
         return {"estado": "error_envio", "para": destinatario, "detalle": str(e)}
+
+
+def _enviar_por_api_gmail(msg: EmailMessage) -> None:
+    """Envía el mensaje con la API REST de Gmail (HTTPS): cambia el refresh token por un access token y lo manda."""
+    token = _http.post("https://oauth2.googleapis.com/token", timeout=15, data={
+        "client_id": GMAIL_CLIENT_ID, "client_secret": GMAIL_CLIENT_SECRET,
+        "refresh_token": GMAIL_REFRESH_TOKEN, "grant_type": "refresh_token"})
+    token.raise_for_status()
+    r = _http.post("https://gmail.googleapis.com/gmail/v1/users/me/messages/send", timeout=15,
+                   headers={"Authorization": f"Bearer {token.json()['access_token']}"},
+                   json={"raw": base64.urlsafe_b64encode(msg.as_bytes()).decode()})
+    if not r.ok:
+        raise RuntimeError(f"API de Gmail {r.status_code}: {r.text[:200]}")
 
 
 def calcular_sancion(dias_retraso: int) -> dict:

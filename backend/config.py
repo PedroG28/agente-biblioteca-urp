@@ -17,6 +17,11 @@ SMTP_SERVER = os.getenv("SMTP_SERVER", "smtp.gmail.com")
 SMTP_PORT = int(os.getenv("SMTP_PORT", "587"))
 SMTP_EMAIL = os.getenv("SMTP_EMAIL", "")
 SMTP_PASSWORD = os.getenv("SMTP_PASSWORD", "")
+# API de Gmail por HTTPS (para hostings que bloquean SMTP, como Render gratis): si están, se usa en lugar
+# de SMTP con la misma cuenta SMTP_EMAIL. El refresh token se obtiene una vez con obtener_token_gmail.py.
+GMAIL_CLIENT_ID = os.getenv("GMAIL_CLIENT_ID", "")
+GMAIL_CLIENT_SECRET = os.getenv("GMAIL_CLIENT_SECRET", "")
+GMAIL_REFRESH_TOKEN = os.getenv("GMAIL_REFRESH_TOKEN", "")
 
 DATA_DIR = BASE_DIR / "data"
 RAG_DIR = DATA_DIR / "rag"
